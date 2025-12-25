@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XedienXanh</title>
+    <link rel="stylesheet" href="/FrontEnd/Css/login.css">
+</head>
+
+<body>
+    <!-- Register/Login -->
+
+    <div class="modal">
+        <div class="modal__overlay"></div>
+        <div class="modal__body">
+
+            <form action="" class="auth-form">
+                <div class="auth-form__container">
+                    <div class="auth-form__header">
+                        <h3 class="auth-form__heading"> ĐĂNG NHẬP</h3>
+                    </div>
+                    <div class="auth-form__form">
+                        <div class="auth-form__group">
+                            <span class="auth-form__label">SDT/Email</span>
+                            <input type="text" class="auth-form__input" placeholder="Email/sdt">
+                        </div>
+                        <div class="auth-form__group">
+                            <span class="auth-form__label">Mật Khẩu</span>
+                            <input type="password" class="auth-form__input" placeholder="Nhập mật khẩu của bạn">
+                        </div>
+                    </div>
+                    <div class="auth-form__controls">
+                        <button class="btn btn--login">ĐĂNG NHẬP</button>
+                    </div>
+                    <span class="auth-form__forgotpassword">Quên mật khẩu</span>
+                    <div class="auth-form__socials">
+                        <span class="auth-form__or">Hoặc đăng nhập với</span>
+                        <a href="#" class="auth-form__socials--facebook btn btn--with-icon">
+                            <i class="auth-form__socials-icon fa-brands fa-facebook"></i>
+                            <btn class="auth-form__socials-title">Facebook</btn>
+                        </a>
+                        <a href="#" class="auth-form__socials--google btn btn--with-icon">
+                            <i class="auth-form__socials-icon fa-brands fa-google"></i>
+                            <btn class="auth-form__socials-title">Google</btn>
+                        </a>
+                    </div>
+                    <span class="auth-form__redirect">
+                        Bạn chưa có tài khoản?
+                        <a href="#" class="auth-form__redirect-link">Đăng ký</a>
+                    </span>
+            </form>
+
+            <form action="" class="auth-form">
+                <div class="auth-form__container">
+                    <div class="auth-form__header">
+                        <h3 class="auth-form__heading">ĐĂNG KÝ</h3>
+                    </div>
+                    <div class="auth-form__form">
+                        <div class="auth-form__group">
+                            <span class="auth-form__label">Họ&Tên</span>
+                            <input type="text" class="auth-form__input" placeholder="Họ và tên">
+                        </div>
+                        <div class="auth-form__group">
+                            <span class="auth-form__label">SDT/Email</span>
+                            <input type="text" class="auth-form__input" placeholder="Email/sdt">
+                        </div>
+                        <div class="auth-form__group">
+                            <span class="auth-form__label">Mật Khẩu</span>
+                            <input type="password" class="auth-form__input" placeholder="Mật khẩu">
+                        </div>
+                        <div class="auth-form__group">
+                            <span class="auth-form__label">Nhập lại mật khẩu</span>
+                            <input type="password" class="auth-form__input" placeholder="Nhập lại mật khẩu">
+                        </div>
+                    </div>
+                    <ul class="auth-form__condition">
+                        <span class="auth-form__title">Mật khẩu bao gồm</span>
+                        <li class="auth-form__condition-item">
+                            <i class="auth-form__condition-item-icon fa-solid fa-check"></i>
+                            Ít nhất 8 ký tự
+                        </li>
+                        <li class="auth-form__condition-item">
+                            <i class="auth-form__condition-item-icon fa-solid fa-check"></i>
+                            Chứa chữ và số (ít nhất 1 chữ hoa và 1 chữ thường )
+                        </li>
+                        <li class="auth-form__condition-item">
+                            <i class="auth-form__condition-item-icon fa-solid fa-check"></i>
+                            Chứa ký tự đặc biệt
+                        </li>
+                    </ul>
+                    <div class="auth-form__clause">
+                        <input type="checkbox" class="auth-form__checkbox">
+                        <p class="auth-form__clause-text">
+                            Bằng việc đăng ký, bạn đã đồng ý với Xe Điện Xanh về
+                            <a href="#" class="auth-form__clause-link">Điều khoản dịch vụ</a> &
+                            <a href="#" class="auth-form__clause-link">Chính sách bảo mật</a> Của Công ty chúng tôi
+                        </p>
+                    </div>
+
+                    <div class="auth-form__controls">
+                        <button class="btn btn--login">ĐĂNG KÝ</button>
+                    </div>
+                    <div class="auth-form__socials">
+                        <span class="auth-form__or">Hoặc đăng ký với</span>
+                        <a href="#" class="auth-form__socials--facebook btn btn--with-icon">
+                            <i class="auth-form__socials-icon fa-brands fa-facebook"></i>
+                            <btn class="auth-form__socials-title">Facebook</btn>
+                        </a>
+                        <a href="#" class="auth-form__socials--google btn btn--with-icon">
+                            <i class="auth-form__socials-icon fa-brands fa-google"></i>
+                            <btn class="auth-form__socials-title">Google</btn>
+                        </a>
+                    </div>
+                    <span class="auth-form__redirect">
+                        Bạn đã có tài khoản?
+                        <a href="#" class="auth-form__redirect-link">Đăng Nhập</a>
+                    </span>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

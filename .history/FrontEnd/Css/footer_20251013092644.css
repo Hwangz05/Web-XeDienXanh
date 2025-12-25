@@ -1,0 +1,40 @@
+.footer {
+    background-color: #f8f8f8;
+    padding: 40px 0;
+}
+
+.footer__heading {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.footer__list {
+    list-style: none;
+    padding: 0;
+    text-decoration: none;
+}
+
+footer__item-link {
+    text-decoration: none;
+    color: #666;
+    list-style: none;
+}
+
+.footer__list-item {
+    margin-bottom: 10px;
+}
+
+.footer__list-item a {
+    text-decoration: none;
+    color: #666;
+}
+
+.footer__list-item a:hover {
+    color: #000;
+}
+
+.footer__item-icon {
+    margin-right: 8px;
+    color: #ff6600;
+}

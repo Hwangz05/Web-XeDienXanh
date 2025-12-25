@@ -1,0 +1,460 @@
+/* Modal Overlay - Fix để phủ toàn màn hình */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Ẩn modal ban đầu - xóa dòng này nếu muốn hiển thị */
+    display: none;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.modal__body {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 20px;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Auth Form */
+.auth-form {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.auth-form__container {
+    padding: 30px 40px;
+}
+
+/* Header */
+.auth-form__header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+}
+
+.auth-form__heading {
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: var(--text-color);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Form */
+.auth-form__form {
+    margin-bottom: 20px;
+}
+
+.auth-form__group {
+    margin-bottom: 20px;
+}
+
+.auth-form__label {
+    display: block;
+    font-size: 1.4rem;
+    color: var(--text-color);
+    margin-bottom: 8px;
+    font-weight: 400;
+}
+
+.auth-form__input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 15px;
+    color: #333;
+    outline: none;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.auth-form__input:focus {
+    border-color: var(--hover-color);
+    box-shadow: 0 0 0 2px rgba(55, 135, 226, 0.1);
+}
+
+.auth-form__input::placeholder {
+    color: #999;
+}
+
+.auth-form__input[type="password"] {
+    letter-spacing: 2px;
+}
+
+/* Controls */
+.auth-form__controls {
+    margin-bottom: 15px;
+}
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn--login {
+    background-color: var(--hover-color);
+    color: #fff;
+}
+
+.btn--login:hover {
+    background-color: #3275e1;
+    box-shadow: 0 2px 8px rgba(33, 33, 234, 0.4);
+    color: var(--text-color);
+}
+
+
+/* Forgot Password */
+.auth-form__forgotpassword {
+    display: block;
+    text-align: right;
+    color: #0088ff;
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    text-decoration: none;
+}
+
+.auth-form__forgotpassword:hover {
+    color: #0066cc;
+    text-decoration: underline;
+}
+
+/* Social Login */
+.auth-form__socials {
+    padding-top: 20px;
+}
+
+.auth-form__or {
+    display: block;
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 20px;
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.auth-form__or::before,
+.auth-form__or::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 30%;
+    height: 1px;
+    background-color: #e0e0e0;
+}
+
+.auth-form__or::before {
+    left: 0;
+}
+
+.auth-form__or::after {
+    right: 0;
+}
+
+/* Social Buttons - Sử dụng thẻ <a> từ HTML của bạn */
+.auth-form__socials--facebook,
+.auth-form__socials--google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    color: #333;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.auth-form__socials--facebook {
+    border-color: #1877f2;
+}
+
+.auth-form__socials--facebook:hover {
+    background-color: #1877f2;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(24, 119, 242, 0.3);
+}
+
+.auth-form__socials--facebook:hover .auth-form__socials-icon {
+    color: #fff;
+}
+
+.auth-form__socials--google {
+    border-color: #db4437;
+}
+
+.auth-form__socials--google:hover {
+    background-color: #db4437;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(219, 68, 55, 0.3);
+}
+
+.auth-form__socials--google:hover .auth-form__socials-icon {
+    color: #fff;
+}
+
+.auth-form__socials-icon {
+    font-size: 20px;
+    transition: color 0.3s ease;
+}
+
+.auth-form__socials--facebook .auth-form__socials-icon {
+    color: #1877f2;
+}
+
+.auth-form__socials--google .auth-form__socials-icon {
+    color: #db4437;
+}
+
+.auth-form__socials-title {
+    font-size: 14px;
+}
+
+
+.auth-form__redirect {
+    display: block;
+    text-align: center;
+    font-size: 1.4rem;
+    color: var(--text-color);
+    margin-top: 25px;
+}
+
+.auth-form__redirect-link {
+    color: #0088ff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.4rem;
+    margin-left: 5px;
+}
+
+
+.auth-form__condition {
+    margin: 15px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.auth-form__title {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.auth-form__condition-item {
+    font-size: 1.4rem;
+    color: #666;
+    margin-bottom: 8px;
+    padding-left: 5px;
+}
+
+.auth-form__condition-item-icon {
+    color: #4CAF50;
+    margin-right: 8px;
+    font-size: 1.2rem;
+}
+
+/* Register-css */
+.auth-form__clause {
+    font-size: 1.4rem;
+    color: #666;
+    margin: 15px 0;
+    line-height: 1.6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.auth-form__checkbox {
+    width: 18px;
+    height: 18px;
+    min-width: 20px;
+    cursor: pointer;
+    margin-top: -14px;
+    margin-left: 4px;
+}
+
+.auth-form__clause-link {
+    color: #0088ff;
+    text-decoration: none;
+    font-size: 1.4rem;
+}
+
+.auth-form__clause-link:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 739px) {
+    .auth-form__container {
+        padding: 25px 20px;
+    }
+
+    .modal__body {
+        margin: 0 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-form__container {
+        padding: 20px 15px;
+    }
+
+    .auth-form__heading {
+        font-size: 18px;
+    }
+}
+
+/* Cho phép modal body cuộn được */
+.modal__body {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal__body::-webkit-scrollbar {
+    width: 7px;
+}
+
+.modal__body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.modal__body::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.modal__body::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+
+/* Cải tiến nút đóng form */
+.auth-form__closeForm {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.auth-form__closeForm:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    transform: rotate(90deg);
+}
+
+.auth-form__closeForm-icon {
+    font-size: 2.4rem;
+    color: #999;
+    transition: color 0.3s ease;
+    padding: 0;
+}
+
+.auth-form__closeForm:hover .auth-form__closeForm-icon {
+    color: #ff4757;
+}
+
+/* Điều chỉnh padding container để tránh đè lên nút X */
+.auth-form__container {
+    padding: 50px 40px 30px 40px;
+    position: relative;
+}
+
+/* Responsive cho nút đóng */
+@media (max-width: 739px) {
+    .auth-form__closeForm {
+        top: 10px;
+        right: 10px;
+        width: 32px;
+        height: 32px;
+    }
+
+    .auth-form__closeForm-icon {
+        font-size: 2rem;
+    }
+
+    .auth-form__container {
+        padding: 45px 20px 25px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-form__closeForm {
+        width: 30px;
+        height: 30px;
+    }
+
+    .auth-form__closeForm-icon {
+        font-size: 1.8rem;
+    }
+
+    .auth-form__container {
+        padding: 40px 15px 20px 15px;
+    }
+}

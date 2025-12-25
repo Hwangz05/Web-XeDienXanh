@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giỏ hàng</title>
+
+    <link rel="stylesheet" href="/FrontEnd/Css/electric-bike-styles.css" />
+    <link rel="stylesheet" href="/FrontEnd/Css/news-dynamic-additions.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="/FrontEnd/Css/base.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .cart-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-header,
+        .cart-item {
+            display: grid;
+            grid-template-columns: 40px 1fr 120px 120px 120px;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-header {
+            font-weight: bold;
+            background: #fafafa;
+            border-radius: 4px;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-box {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .qty-box button {
+            width: 26px;
+            height: 26px;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            color: red;
+            cursor: pointer;
+        }
+
+        .total-section {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .buy-btn {
+            background: #ee4d2d;
+            padding: 12px 20px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cart-container grid wide">
+        <div class="cart-header row">
+            <div class="col l-1 m-1 c-1"><input type="checkbox" id="select-all"></div>
+            <div class="col l-5 m-5 c-5">Sản phẩm</div>
+            <div class="col l-2 m-2 c-2">Đơn giá</div>
+            <div class="col l-2 m-2 c-2">Số lượng</div>
+            <div class="col l-2 m-2 c-2">Thao tác</div>
+        </div>
+
+        <div class="cart-item" data-price="2950000">
+            <input type="checkbox" class="item-check" />
+            <div class="item-info">
+                <img src="https://via.placeholder.com/80" alt="product" />
+                <div>
+                    [Freeship Hà Nội] Xe Máy Mô Tô Điện Cỡ Lớn BDQ-008 Tay Ga
+                </div>
+            </div>
+            <div>2.950.000đ</div>
+            <div class="qty-box">
+                <button class="minus">-</button>
+                <span class="qty">2</span>
+                <button class="plus">+</button>
+            </div>
+            <div class="delete-btn">Xóa</div>
+        </div>
+
+        <div class="total-section">
+            Tổng cộng: <span id="total">0đ</span><br>
+            <button class="buy-btn">Mua hàng</button>
+        </div>
+    </div>
+    </div>
+
+    <script>
+        function formatMoney(val) {
+            return val.toLocaleString('vi-VN') + 'đ';
+        }
+
+        function updateTotal() {
+            let items = document.querySelectorAll('.cart-item');
+            let total = 0;
+            items.forEach(item => {
+                let checked = item.querySelector('.item-check').checked;
+                if (checked) {
+                    let price = parseInt(item.dataset.price);
+                    let qty = parseInt(item.querySelector('.qty').textContent);
+                    total += price * qty;
+                }
+            });
+            document.getElementById('total').textContent = formatMoney(total);
+        }
+
+        document.getElementById('select-all').addEventListener('change', function () {
+            const checked = this.checked;
+            document.querySelectorAll('.item-check').forEach(chk => chk.checked = checked);
+            updateTotal();
+        });
+
+        document.querySelectorAll('.plus').forEach(btn => {
+            btn.addEventListener('click', function () {
+                let qtyEl = this.previousElementSibling;
+                qtyEl.textContent = parseInt(qtyEl.textContent) + 1;
+                updateTotal();
+            });
+        });
+
+        document.querySelectorAll('.minus').forEach(btn => {
+            btn.addEventListener('click', function () {
+                let qtyEl = this.nextElementSibling;
+                let val = parseInt(qtyEl.textContent);
+                if (val > 1) qtyEl.textContent = val - 1;
+                updateTotal();
+            });
+        });
+
+        document.querySelectorAll('.item-check').forEach(chk => {
+            chk.addEventListener('change', updateTotal);
+        });
+
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                this.closest('.cart-item').remove();
+                updateTotal();
+            });
+        });
+    </script>
+
+</body>
+
+</html>

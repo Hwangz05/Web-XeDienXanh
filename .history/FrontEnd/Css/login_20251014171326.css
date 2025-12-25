@@ -1,0 +1,33 @@
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+}
+
+.modal__overlay {}
+
+.modal__body {}
+
+.auth-form {}
+
+.btn {}
+
+.auth-form__container {}
+
+.auth-form__header {}
+
+.auth-form__heading {}
+
+.auth-form__label {}
+
+.auth-form__input {}
+
+.auth-form__controls {}
+
+.auth-form__forgotpassword {}
+
+.auth-form__socials {}

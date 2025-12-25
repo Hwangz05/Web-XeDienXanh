@@ -1,0 +1,260 @@
+/* ============================================================
+   BANNER SLIDER - FIXED VERSION (Better Image Display & Bigger Dots)
+   ============================================================ */
+
+.banner {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.banner__slider {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    /* Có thể điều chỉnh theo ý muốn */
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+/* ⭐ Slider list - dùng transform */
+.banner__slider-list {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+/* ⭐ Mỗi slide item */
+.banner__slider-item {
+    min-width: 100%;
+    width: 100%;
+    height: 100%;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+}
+
+/* ⭐ Banner image - HIỂN THỊ TOÀN BỘ ẢNH */
+.banner__slider-item img,
+.banner__slider-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* ⭐ contain để hiện hết ảnh, không bị crop */
+    object-position: center;
+    display: block;
+}
+
+/* Nếu muốn ảnh phủ kín và crop, đổi thành: object-fit: cover; */
+
+/* Banner buttons */
+.banner__buttons {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.banner:hover .banner__buttons {
+    opacity: 1;
+}
+
+.banner__buttons button,
+.banner__buttons-prev,
+.banner__buttons-next {
+    pointer-events: auto;
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.banner__buttons button:hover,
+.banner__buttons-prev:hover,
+.banner__buttons-next:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+    transform: scale(1.15);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.banner__buttons button:active,
+.banner__buttons-prev:active,
+.banner__buttons-next:active {
+    transform: scale(0.95);
+}
+
+/* ⭐ Banner dots - TO HƠN VÀ DỄ THẤY HƠN */
+.banner__dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    /* Khoảng cách giữa các dots */
+    list-style: none;
+    padding: 10px 24px;
+    /* Padding lớn hơn */
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 50px;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.banner:hover .banner__dots {
+    opacity: 1;
+}
+
+/* ⭐ Mỗi dot - TO HƠN */
+.banner__dots li,
+.banner__dot {
+    width: 14px;
+    /* ⭐ Tăng từ 10px lên 14px */
+    height: 14px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    border: 2px solid transparent;
+}
+
+.banner__dots li:hover,
+.banner__dot:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+    transform: scale(1.3);
+    /* Phóng to khi hover */
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ⭐ Dot active - KHÁC BIỆT RÕ RÀNG */
+.banner__dots li.banner__dots--active,
+.banner__dots li.active,
+.banner__dot.active {
+    width: 40px;
+    /* ⭐ Dài hơn nhiều */
+    height: 14px;
+    border-radius: 7px;
+    background-color: white;
+    border-color: #ff6b35;
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .banner__slider {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .banner__slider {
+        height: 350px;
+    }
+
+    .banner__buttons button,
+    .banner__buttons-prev,
+    .banner__buttons-next {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    /* Dots vẫn to trên mobile */
+    .banner__dots li,
+    .banner__dot {
+        width: 12px;
+        height: 12px;
+    }
+
+    .banner__dots li.active,
+    .banner__dot.active {
+        width: 32px;
+        height: 12px;
+    }
+
+    .banner__dots {
+        padding: 8px 20px;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .banner {
+        margin-bottom: 20px;
+    }
+
+    .banner__slider {
+        height: 280px;
+    }
+
+    .banner__buttons button,
+    .banner__buttons-prev,
+    .banner__buttons-next {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    .banner__dots {
+        bottom: 15px;
+        padding: 6px 16px;
+        gap: 8px;
+    }
+
+    .banner__dots li,
+    .banner__dot {
+        width: 10px;
+        height: 10px;
+    }
+
+    .banner__dots li.active,
+    .banner__dot.active {
+        width: 28px;
+        height: 10px;
+    }
+}
+
+/* ============================================================
+   TÙY CHỈNH THÊM - Nếu muốn ảnh hiển thị khác
+   ============================================================ */
+
+/* Tùy chọn 1: Hiện toàn bộ ảnh (không crop) - ĐANG DÙNG */
+/* .banner__slider-item img { object-fit: contain; } */
+
+/* Tùy chọn 2: Phủ kín màn hình (có thể crop) */
+/* .banner__slider-item img { object-fit: cover; } */
+
+/* Tùy chọn 3: Scale down nếu ảnh quá lớn, giữ nguyên nếu nhỏ */
+/* .banner__slider-item img { object-fit: scale-down; } */

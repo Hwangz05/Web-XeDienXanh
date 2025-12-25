@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Electric Bike - Tin tức</title>
+  <link rel="stylesheet" href="/FrontEnd/Css/electric-bike-styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+
+<body>
+  <header class="main-header">
+    <nav class="nav-container">
+      <div class="nav-tabs">
+        <a href="#" class="tab active">Tin tức</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO BÀI VIẾT MỚI NHẤT -->
+    <section class="hero-section" id="hero"></section>
+
+    <!-- DANH SÁCH TIN TỨC -->
+    <section class="news-grid" id="newsGrid"></section>
+  </main>
+
+  <script>
+    const API_URL = "http://localhost:3000/news";
+
+    async function loadNews() {
+      try {
+        const res = await fetch(API_URL);
+        const newsList = await res.json();
+
+        const hero = document.getElementById("hero");
+        const grid = document.getElementById("newsGrid");
+
+        grid.innerHTML = "";
+
+        // HERO BÀI ĐẦU TIÊN
+        const first = newsList[0];
+        hero.innerHTML = `
+            <div class="main-article">
+              <div class="article-image">
+                <img src="${first.image_url || ''}" />
+              </div>
+              <div class="article-content">
+                <span class="date">${new Date(first.created_at).toLocaleDateString()}</span>
+                <h1 class="article-title">${first.title}</h1>
+                <p class="article-excerpt">${first.content.slice(0, 150)}...</p>
+                <a href="#" class="read-more">XEM CHI TIẾT</a>
+              </div>
+            </div>
+          `;
+
+        // CÁC TIN CÒN LẠI
+        newsList.slice(1).forEach(item => {
+          const article = document.createElement("article");
+          article.className = "news-card animation-fade-up";
+          article.innerHTML = `
+              <div class="card-image">
+                <span class="category-tag">${item.category || 'TIN TỨC'}</span>
+                <img src="${item.image_url || ''}" />
+              </div>
+              <div class="card-content">
+                <h3>${item.title}</h3>
+                <p>${item.content.slice(0, 100)}...</p>
+                <a href="#" class="card-link">Xem chi tiết</a>
+              </div>
+            `;
+          grid.appendChild(article);
+        });
+      } catch (error) {
+        console.error("Lỗi tải tin tức:", error);
+      }
+    }
+
+    loadNews();
+  </script>
+</body>
+
+</html>

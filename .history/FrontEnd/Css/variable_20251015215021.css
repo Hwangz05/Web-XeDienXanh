@@ -1,0 +1,14 @@
+:root {
+    --header-color: #4285F4;
+    --white-color: #fff;
+    --hover-color: #2c72c6;
+    --black-color: #000;
+    --text-color: #1f2125;
+    --boldletters-color: #1a1a1a;
+    --border-color: #dbdbdb;
+    --star-gold-color: #FFCE3E;
+    --coures-text-color: rgb(0, 28, 102);
+    --header-heigh: 80px;
+    --navbar-height: 34px;
+    --Mauchuyen-color: linear-gradient(135deg, #959898 0%, #fff 100%);
+}

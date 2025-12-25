@@ -1,0 +1,232 @@
+/* ========================================
+   SEARCH RESULTS PAGE STYLES
+   ======================================== */
+
+.search-results {
+    padding: 40px 0;
+    min-height: 80vh;
+    background: #f5f5f5;
+}
+
+/* Search Header */
+.search-header {
+    margin-bottom: 30px;
+    padding: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    color: white;
+}
+
+.search-header h2 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.search-count {
+    font-size: 16px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+/* Search Filters */
+.search-filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 12px 24px;
+    border: 2px solid #ddd;
+    background: white;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #333;
+}
+
+.filter-btn:hover {
+    border-color: #4CAF50;
+    background: #f0f9f0;
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: white;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+/* Products Grid */
+#search-products-container {
+    margin-bottom: 40px;
+}
+
+/* Empty State */
+.search-empty {
+    text-align: center;
+    padding: 80px 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.search-empty img {
+    margin-bottom: 30px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.search-empty h3 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.search-empty p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Error State */
+.search-error {
+    text-align: center;
+    padding: 80px 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.search-error h2 {
+    font-size: 24px;
+    color: #f44336;
+    margin-bottom: 15px;
+}
+
+.search-error p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Loading State */
+.loading {
+    text-align: center;
+    padding: 60px 20px;
+    font-size: 18px;
+    color: #666;
+}
+
+.loading::after {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #4CAF50;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Product Card Enhancements for Search Results */
+.search-results .home__product-item {
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.5s ease;
+}
+
+.search-results .home__product-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .search-header {
+        padding: 20px;
+    }
+
+    .search-header h2 {
+        font-size: 22px;
+    }
+
+    .search-filters {
+        gap: 10px;
+    }
+
+    .filter-btn {
+        padding: 10px 18px;
+        font-size: 13px;
+    }
+
+    .search-empty,
+    .search-error {
+        padding: 60px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .search-results {
+        padding: 20px 0;
+    }
+
+    .search-header {
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .search-header h2 {
+        font-size: 18px;
+    }
+
+    .search-count {
+        font-size: 14px;
+    }
+
+    .filter-btn {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,217 @@
+/* ============================================================
+   BANNER SLIDER - FIXED VERSION
+   ============================================================ */
+
+.banner {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.banner__slider {
+    position: relative;
+    width: 100%;
+    height: 600;
+    /* Giảm từ 700px xuống 500px cho hợp lý */
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+/* ⭐ SỬA: Dùng transform thay vì left */
+.banner__slider-list {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    /* ⭐ transform, không phải left */
+    will-change: transform;
+    /* ⭐ transform */
+}
+
+/* ⭐ SỬA: Class name khớp với JS */
+.banner__slider-item {
+    min-width: 100%;
+    /* ⭐ 100% của container, không phải 100vw */
+    width: 100%;
+    height: 100%;
+    flex-shrink: 0;
+    position: relative;
+}
+
+/* Banner image */
+.banner__slider-item img,
+.banner__slider-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Banner buttons */
+.banner__buttons {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.banner:hover .banner__buttons {
+    opacity: 1;
+}
+
+.banner__buttons button,
+.banner__buttons-prev,
+.banner__buttons-next {
+    pointer-events: auto;
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.banner__buttons button:hover,
+.banner__buttons-prev:hover,
+.banner__buttons-next:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+    transform: scale(1.15);
+}
+
+.banner__buttons button:active,
+.banner__buttons-prev:active,
+.banner__buttons-next:active {
+    transform: scale(0.95);
+}
+
+/* Banner dots */
+.banner__dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    padding: 8px 20px;
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 50px;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.banner:hover .banner__dots {
+    opacity: 1;
+}
+
+.banner__dots li,
+.banner__dot {
+    width: 15px;
+    height: 15px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+}
+
+.banner__dots li:hover,
+.banner__dot:hover {
+    background-color: rgba(255, 255, 255, 1);
+    transform: scale(1.2);
+}
+
+.banner__dots li.banner__dots--active,
+.banner__dots li.active,
+.banner__dot.active {
+    width: 30px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: white;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .banner__slider {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .banner__slider {
+        height: 300px;
+    }
+
+    .banner__buttons button,
+    .banner__buttons-prev,
+    .banner__buttons-next {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .banner__dots li,
+    .banner__dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .banner__dots li.active,
+    .banner__dot.active {
+        width: 24px;
+        height: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .banner {
+        margin-bottom: 20px;
+    }
+
+    .banner__slider {
+        height: 250px;
+    }
+
+    .banner__buttons button,
+    .banner__buttons-prev,
+    .banner__buttons-next {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    .banner__dots {
+        bottom: 10px;
+        padding: 6px 12px;
+    }
+}
+
+
+.banner__dot.active {
+    width: 24px;
+    height: 8px;
+}

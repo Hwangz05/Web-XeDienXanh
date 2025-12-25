@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Electric Bike - Tin tức</title>
+  <link rel="stylesheet" href="/FrontEnd/Css/electric-bike-styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+
+<body>
+  <header class="main-header">
+    <nav class="nav-container">
+      <div class="nav-tabs">
+        <a href="#" class="tab active">Tin tức</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO BÀI VIẾT MỚI NHẤT -->
+    <section class="hero-section" id="hero"></section>
+
+    <!-- DANH SÁCH TIN TỨC -->
+    <section class="news-grid" id="newsGrid"></section>
+  </main>
+
+  <script>
+    (function () {
+      const API_BASE = "http://localhost:3000"; // sửa nếu API của bạn ở nơi khác
+      const API_NEWS = API_BASE + "/news";
+      const newsGrid = document.getElementById("newsGrid");
+      const hero = document.getElementById("hero");
+
+      function makeImageUrl(path) {
+        if (!path) return API_BASE + "/uploads/placeholder.jpg"; // đặt placeholder trong /uploads
+        if (path.startsWith("http://") || path.startsWith("https://")) return path;
+        // nếu path bắt đầu bằng '/', giữ nguyên, còn không thì thêm '/'
+        return API_BASE + (path.startsWith("/") ? "" : "/") + path;
+      }
+
+      function excerpt(text, n = 120) {
+        if (!text) return "";
+        const plain = text.replace(/<\/?[^>]+(>|$)/g, ""); // loại tag HTML
+        return plain.length > n ? plain.slice(0, n) + "..." : plain;
+      }
+
+      function buildHeroHtml(item) {
+        if (!item) return `<div style="padding:40px;text-align:center;color:#777">Chưa có tin tức</div>`;
+        const img = makeImageUrl(item.image_url);
+        return `
+        <div class="main-article" style="display:flex;gap:24px;align-items:center;padding:24px;border-radius:12px;background:#fff">
+          <div class="article-image" style="flex:1">
+            <img src="${img}" alt="${item.title || ''}" style="width:100%;height:360px;object-fit:cover;border-radius:8px" />
+          </div>
+          <div class="article-content" style="flex:1;padding:8px 16px;">
+            <span class="date" style="color:#777;font-size:13px">${item.created_at ? new Date(item.created_at).toLocaleDateString() : ""}</span>
+            <h1 class="article-title" style="margin:10px 0 8px">${item.title || ""}</h1>
+            <p class="article-excerpt" style="color:#555">${excerpt(item.content, 200)}</p>
+            <a href="news-detail.html?id=${item.id}" class="read-more" style="display:inline-block;margin-top:12px;color:#6c5ce7;text-decoration:underline">XEM CHI TIẾT</a>
+          </div>
+        </div>
+      `;
+      }
+
+      function buildCardHtml(item) {
+        const img = makeImageUrl(item.image_url);
+        return `
+        <article class="news-card" style="width:100%;max-width:820px;margin:18px auto;padding:18px;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,0.06);display:flex;gap:18px;align-items:flex-start">
+          <div style="width:46%;flex:0 0 46%;">
+            <img src="${img}" alt="${item.title || ''}" style="width:100%;height:160px;object-fit:cover;border-radius:8px" />
+          </div>
+          <div style="flex:1">
+            <div style="font-size:12px;color:#888;margin-bottom:6px">${item.category || "TIN TỨC"} • ${item.created_at ? new Date(item.created_at).toLocaleDateString() : ""}</div>
+            <h3 style="margin:0 0 8px">${item.title || ""}</h3>
+            <p style="margin:0 0 12px;color:#555">${excerpt(item.content, 140)}</p>
+            <a href="news-detail.html?id=${item.id}" style="color:#6c5ce7;text-decoration:underline">XEM CHI TIẾT</a>
+          </div>
+        </article>
+      `;
+      }
+
+      async function loadNews() {
+        try {
+          const res = await fetch(API_NEWS);
+          if (!res.ok) {
+            console.error("GET /news lỗi:", res.status, await res.text());
+            if (hero) hero.innerHTML = `<div style="padding:30px;color:#c00">Không thể tải tin tức (mã ${res.status})</div>`;
+            return;
+          }
+          const newsList = await res.json();
+          if (!Array.isArray(newsList) || newsList.length === 0) {
+            if (hero) hero.innerHTML = `<div style="padding:40px;text-align:center;color:#777">Chưa có tin tức</div>`;
+            if (newsGrid) newsGrid.innerHTML = "";
+            return;
+          }
+
+          // HERO
+          if (hero) hero.innerHTML = buildHeroHtml(newsList[0]);
+
+          // GRID
+          if (newsGrid) {
+            newsGrid.innerHTML = "";
+            newsList.slice(1).forEach(item => {
+              const wrapper = document.createElement("div");
+              wrapper.innerHTML = buildCardHtml(item);
+              newsGrid.appendChild(wrapper.firstElementChild);
+            });
+          }
+        } catch (err) {
+          console.error("Lỗi tải news:", err);
+          if (hero) hero.innerHTML = `<div style="padding:30px;color:#c00">Lỗi kết nối tới server.</div>`;
+        }
+      }
+
+      // start
+      loadNews();
+    })();
+  </script>
+
+</body>
+
+</html>

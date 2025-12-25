@@ -1,0 +1,54 @@
+.footer {
+    background-color: #f8f8f8;
+    padding: 40px 0;
+}
+
+.footer__heading {
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.footer__list {
+    list-style: none;
+    padding: 2px 0 0 0;
+    text-decoration: none;
+}
+
+.footer__item {
+    margin: 6px 0 6px 6px;
+}
+
+.footer__item-link:hover {
+    color: var(--hover-color);
+    transition: color 0.3s;
+    cursor: pointer;
+}
+
+.footer__item-link {
+    text-decoration: none;
+    color: var(--text-color);
+    list-style: none;
+    font-size: 1.6rem;
+    font-weight: 400;
+}
+
+.footer__list-item {
+    margin-bottom: 10px;
+}
+
+.footer__list-item a {
+    text-decoration: none;
+    color: #666;
+}
+
+.footer__list-item a:hover {
+    color: #000;
+}
+
+.footer__item-icon {
+    margin-right: 8px;
+    color: var(--text-color);
+    font-size: 1.7rem;
+}

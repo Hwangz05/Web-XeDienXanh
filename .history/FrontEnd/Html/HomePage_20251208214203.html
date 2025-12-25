@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XeDienXanh</title>
+    <link rel="stylesheet" href="/FrontEnd/Fronts/fontawesome-free-7.1.0-web/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/FrontEnd/Css/grid.css">
+    <link rel="stylesheet" href="/FrontEnd/Css/base.css">
+    <link rel="stylesheet" href="/FrontEnd/Css/main.css">
+    <link rel="stylesheet" href="/FrontEnd/Css/header.css">
+    <link rel="stylesheet" href="/FrontEnd/Css/footer.css">
+    <link rel="stylesheet" href="/FrontEnd/Css/body.css">
+    <link rel="stylesheet" href="/FrontEnd/Css/login.css">
+    <link rel="stylesheet" href="/FrontEnd/Css/variable.css">
+    <link rel="stylesheet" href="/FrontEnd/Css/spa.css">
+    <link rel="stylesheet" href="/FrontEnd/Css/banner-additional.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- header -->
+        <header class="header">
+            <div class="grid wide">
+                <nav class="header__navbar">
+                    <ul class="header__navbar-list">
+                        <li class="header__navbar-item">
+                            <div class="header__logo">
+                                <a href="#" class="header__logo-link">
+                                    <img src="/Access/Images/logo.png" alt="" class="header__logo-img">
+                                </a>
+                            </div>
+                        </li>
+                        <li class="header__navbar-item">
+                            <a href="" class="header__navbar-item-link">
+                                <i class="header__navbar-item-icon fa-solid fa-house"></i>
+                                Trang Chủ
+                            </a>
+                        </li>
+                        <li class="header__navbar-item">
+                            <a href="" class="header__navbar-item-link">
+                                <i class="header__navbar-item-icon fa-solid fa-motorcycle"></i>
+                                Sản Phẩm
+                            </a>
+                        </li>
+                        <li class="header__navbar-item">
+                            <a href="" class="header__navbar-item-link">
+                                <i class="header__navbar-item-icon fa-solid fa-medal"></i>
+                                Bảo Hành
+                            </a>
+                        </li>
+                        <li class="header__navbar-item">
+                            <a href="" class="header__navbar-item-link">
+                                <i class="header__navbar-item-icon fa-solid fa-newspaper"></i>
+                                Tin Tức
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="header__navbar-list">
+                        <!-- search -->
+                        <li class="header__navbar-item">
+                            <div class="header__search">
+                                <input type="text" class="header__search-input" placeholder="Tìm kiếm sản phẩm...">
+                                <i class="header__search-icon fa-solid fa-magnifying-glass"></i>
+                            </div>
+                        </li>
+                        <li class="header__navbar-item">
+                            <div class="header__car">
+                                <a href="" class="header__navbar-item-link">
+                                    <i class="header__navbar-item-icon fa-solid fa-cart-shopping"></i>
+                                    Giỏ Hàng
+                                </a>
+                                <div class="header__car-list header__car-list--no-product">
+                                    <!-- No Produc: header__car-list--no-product -->
+                                    <img src="/Access/Images/no-cart.png" alt="no car"
+                                        class="header__car-list--no-product-img">
+                                    <span class="header__car-list-no-car-msg">
+                                        Chưa Có Sản Phẩm
+                                    </span>
+                                    <h3 class="header__car-heading">Sản Phẩm Đã Thêm</h3>
+                                    <!-- <ul class="header__car-list-item">
+                                        <li class="header__car-item">
+                                            <img src="/Access/Images/xemay4.jpg" alt="" class="header__car-img">
+                                            <div class="header__car-item-body">
+                                                <div class="header__car-item-info">
+                                                    <div class="header__car-item-name">
+                                                        Xe điện GMBL Yanma Đến từ tương lai
+                                                    </div>
+                                                    <div class="header__car-item-price">19.000.000đ</div>
+                                                </div>
+                                                <span class="header__car-item-total">Số Lượng: x3</span>
+                                            </div>
+                                        </li>
+                                        <li class="header__car-item">
+                                            <img src="/Access/Images/xemay5.jpg" alt="" class="header__car-img">
+                                            <div class="header__car-item-body">
+                                                <div class="header__car-item-info">
+                                                    <div class="header__car-item-name">
+                                                        Xe điện GMBL Yanma Đến từ tương lai
+                                                    </div>
+                                                    <div class="header__car-item-price">19.000.000đ</div>
+                                                </div>
+                                                <span class="header__car-item-total">Số Lượng: x3</span>
+                                            </div>
+                                        </li>
+                                        <li class="header__car-item">
+                                            <img src="/Access/Images/xedap4.jpg" alt="" class="header__car-img">
+                                            <div class="header__car-item-body">
+                                                <div class="header__car-item-info">
+                                                    <div class="header__car-item-name">
+                                                        Xe điện GMBL Yanma Đến từ tương lai
+                                                    </div>
+                                                    <div class="header__car-item-price">19.000.000đ</div>
+                                                </div>
+                                                <span class="header__car-item-total">Số Lượng: x3</span>
+                                            </div>
+                                        </li>
+                                        <li class="header__car-item">
+                                            <img src="/Access/Images/xedap6.jpg" alt="" class="header__car-img">
+                                            <div class="header__car-item-body">
+                                                <div class="header__car-item-info">
+                                                    <div class="header__car-item-name">
+                                                        Xe điện GMBL Yanma Đến từ tương lai
+                                                    </div>
+                                                    <div class="header__car-item-price">19.000.000đ</div>
+                                                </div>
+                                                <span class="header__car-item-total">Số Lượng: x3</span>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    <button class="btn btn--car">Xem Giỏ Hàng</button> -->
+                                </div>
+                            </div>
+                        </li>
+                        <li class="header__navbar-item header__navbar-item--account">
+                            <a href="" class="header__navbar-item-link">
+                                <i class="header__navbar-item-icon fa-solid fa-user"></i>
+                                Tài Khoản
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <!-- body -->
+        <!-- banner -->
+        <div class="banner">
+            <div class="banner__slider">
+                <div class="banner__slider-list">
+                    <!-- Banners will be loaded here by JavaScript -->
+
+                </div>
+            </div>
+            <div class="banner__buttons">
+                <button class="banner__buttons-prev">
+                    < </button>
+                        <button class="banner__buttons-next">></button>
+            </div>
+            <ul class="banner__dots">
+                <!-- Dots will be loaded here by JavaScript -->
+            </ul>
+        </div>
+        <div id="app-content" class="main-content"></div>
+        <!-- product -->
+        <div class="app__container">
+            <div class="grid wide">
+                <div class="products">
+                    <div class="motorbike">
+                        <div class="home__prodcut-title">
+                            <h3 class="home__product-heading">Xe Máy Điện</h3>
+                            <a href="#/products?category=1" class="home__product-more">Xem tất cả</a>
+                        </div>
+                        <!-- ✅ CHỈ GIỮ LẠI CONTAINER RỖNG - JavaScript sẽ render products vào đây -->
+                        <div class="row app__container" id="motorbike-products">
+                            <!-- Products will be loaded here by JavaScript -->
+                            <div class="loading-spinner" style="text-align: center; padding: 40px; width: 100%;">
+                                <p>Đang tải sản phẩm...</p>
+                            </div>
+                        </div>
+                        <div class="product__buttons">
+                            <button class="product__buttons-prev">
+                                < </button>
+                                    <button class="product__buttons-next"> > </button>
+                        </div>
+                    </div>
+                    <div class="bicycle">
+                        <div class="home__prodcut-title">
+                            <h3 class="home__product-heading">Xe Đạp Điện</h3>
+                            <a href="#" class="home__product-more">Xem tất cả</a>
+                        </div>
+                        <!-- Electric Bicycle Grid -->
+                        <div class="row app__container">
+                            <!-- Bicycle Item 1 -->
+                            <div class="col l-3 m-6 c-12">
+                                <a href="#" class="home__product-items">
+                                    <div class="home__product-item">
+                                        <div class="home__product-item-img">
+                                            <img src="/Access/Images/xedap1.jpg" alt="Xe Đạp Điện SMB Sport"
+                                                class="home__product-item-link">
+                                        </div>
+                                        <h4 class="home__product-item-name">Xe Đạp Điện SMB Sport</h4>
+                                        <div class="home__product-item-price">8.500.000đ</div>
+                                        <div class="home__product-offer">
+                                            <h4 class="home__product-offer-name">Ưu đãi</h4>
+                                            <span class="home__product-offer-item">Trả góp 0%</span>
+                                            <span class="home__product-offer-item">Tặng giỏ xe</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <!-- Bicycle Item 2 -->
+                            <div class="col l-3 m-6 c-12">
+                                <a href="#" class="home__product-items">
+                                    <div class="home__product-item">
+                                        <div class="home__product-item-img">
+                                            <img src="/Access/Images/xedap2.jpg" alt="Xe Đạp Điện SMB Classic"
+                                                class="home__product-item-link">
+                                        </div>
+                                        <h4 class="home__product-item-name">Xe Đạp Điện SMB Classic</h4>
+                                        <div class="home__product-item-price">7.900.000đ</div>
+                                        <div class="home__product-offer">
+                                            <h4 class="home__product-offer-name">Ưu đãi</h4>
+                                            <span class="home__product-offer-item">Hỗ trợ trả góp</span>
+                                            <span class="home__product-offer-item">Giảm 200.000đ</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <!-- Bicycle Item 3 -->
+                            <div class="col l-3 m-6 c-12">
+                                <a href="#" class="home__product-items">
+                                    <div class="home__product-item">
+                                        <div class="home__product-item-img">
+                                            <img src="/Access/Images/xedap3.jpg" alt="Xe Đạp Điện SMB Mountain"
+                                                class="home__product-item-link">
+                                        </div>
+                                        <h4 class="home__product-item-name">Xe Đạp Điện SMB Mountain</h4>
+                                        <div class="home__product-item-price">9.200.000đ</div>
+                                        <div class="home__product-offer">
+                                            <h4 class="home__product-offer-name">Ưu đãi</h4>
+                                            <span class="home__product-offer-item">Trả góp 0%</span>
+                                            <span class="home__product-offer-item">Miễn phí giao hàng</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <!-- Bicycle Item 4 -->
+                            <div class="col l-3 m-6 c-12">
+                                <a href="#" class="home__product-items">
+                                    <div class="home__product-item">
+                                        <div class="home__product-item-img">
+                                            <img src="/Access/Images/xedap4.jpg" alt="Xe Đạp Điện SMB Touring"
+                                                class="home__product-item-link">
+                                        </div>
+                                        <h4 class="home__product-item-name">Xe Đạp Điện SMB Touring</h4>
+                                        <div class="home__product-item-price">8.800.000đ</div>
+                                        <div class="home__product-offer">
+                                            <h4 class="home__product-offer-name">Ưu đãi</h4>
+                                            <span class="home__product-offer-item">Hỗ trợ trả góp</span>
+                                            <span class="home__product-offer-item">Tặng khóa chống trộm</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="col l-3 m-6 c-12">
+                                <a href="#" class="home__product-items">
+                                    <div class="home__product-item">
+                                        <div class="home__product-item-img">
+                                            <img src="/Access/Images/xedap7.png" alt="Xe Đạp Điện SMB Touring"
+                                                class="home__product-item-link">
+                                        </div>
+                                        <h4 class="home__product-item-name">Xe Đạp Điện SMB Touring</h4>
+                                        <div class="home__product-item-price">8.800.000đ</div>
+                                        <div class="home__product-offer">
+                                            <h4 class="home__product-offer-name">Ưu đãi</h4>
+                                            <span class="home__product-offer-item">Hỗ trợ trả góp</span>
+                                            <span class="home__product-offer-item">Tặng khóa chống trộm</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="col l-3 m-6 c-12">
+                                <a href="#" class="home__product-items">
+                                    <div class="home__product-item">
+                                        <div class="home__product-item-img">
+                                            <img src="/Access/Images/xedap6.jpg" alt="Xe Đạp Điện SMB Touring"
+                                                class="home__product-item-link">
+                                        </div>
+                                        <h4 class="home__product-item-name">Xe Đạp Điện SMB Touring</h4>
+                                        <div class="home__product-item-price">8.800.000đ</div>
+                                        <div class="home__product-offer">
+                                            <h4 class="home__product-offer-name">Ưu đãi</h4>
+                                            <span class="home__product-offer-item">Hỗ trợ trả góp</span>
+                                            <span class="home__product-offer-item">Tặng khóa chống trộm</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="col l-3 m-6 c-12">
+                                <a href="#" class="home__product-items">
+                                    <div class="home__product-item">
+                                        <div class="home__product-item-img">
+                                            <img src="/Access/Images/xedap8.png" alt="Xe Đạp Điện SMB Touring"
+                                                class="home__product-item-link">
+                                        </div>
+                                        <h4 class="home__product-item-name">Xe Đạp Điện SMB Touring</h4>
+                                        <div class="home__product-item-price">8.800.000đ</div>
+                                        <div class="home__product-offer">
+                                            <h4 class="home__product-offer-name">Ưu đãi</h4>
+                                            <span class="home__product-offer-item">Hỗ trợ trả góp</span>
+                                            <span class="home__product-offer-item">Tặng khóa chống trộm</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="col l-3 m-6 c-12">
+                                <a href="#" class="home__product-items">
+                                    <div class="home__product-item">
+                                        <div class="home__product-item-img">
+                                            <img src="/Access/Images/xedap9.png" alt="Xe Đạp Điện SMB Touring"
+                                                class="home__product-item-link">
+                                        </div>
+                                        <h4 class="home__product-item-name">Xe Đạp Điện SMB Touring</h4>
+                                        <div class="home__product-item-price">8.800.000đ</div>
+                                        <div class="home__product-offer">
+                                            <h4 class="home__product-offer-name">Ưu đãi</h4>
+                                            <span class="home__product-offer-item">Hỗ trợ trả góp</span>
+                                            <span class="home__product-offer-item">Tặng khóa chống trộm</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="product__buttons">
+                            <button class="product__buttons-prev">
+                                < </button>
+                                    <button class="product__buttons-next">></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="news">
+                    <div class="home__new-title">
+                        <h3 class="home__new-heading">TIN TỨC</h3>
+                        <a href="#" class="home__new-more">Xem tất cả</a>
+                    </div>
+                    <div class="row app__container">
+                        <div class="col l-4 m-6 c-12">
+                            <a href="#" class="home__new-items">
+                                <div class="home__new-item">
+                                    <div class="home__new-item-img">
+                                        <img src="/Access/Images/new7.jpg" alt="Tin Tức Xe Máy Điện"
+                                            class="home__new-item-link">
+                                    </div>
+                                    <h4 class="home__new-item-name">Mua Xe Máy Điện Ở Đâu Uy Tín Chất Lượng Nhất?
+                                    </h4>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col l-4 m-6 c-12">
+                            <a href="#" class="home__new-items">
+                                <div class="home__new-item">
+                                    <div class="home__new-item-img">
+                                        <img src="/Access/Images/new2.jpg" alt="Tin Tức Xe Máy Điện"
+                                            class="home__new-item-link">
+                                    </div>
+                                    <h4 class="home__new-item-name">Mua Xe Máy Điện Ở Đâu Uy Tín Chất Lượng Nhất?
+                                    </h4>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col l-4 m-6 c-12">
+                            <a href="#" class="home__new-items">
+                                <div class="home__new-item">
+                                    <div class="home__new-item-img">
+                                        <img src="/Access/Images/new3.png" alt="Tin Tức Xe Máy Điện"
+                                            class="home__new-item-link">
+                                    </div>
+                                    <h4 class="home__new-item-name">Mua Xe Máy Điện Ở Đâu Uy Tín Chất Lượng Nhất?
+                                    </h4>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col l-4 m-6 c-12">
+                            <a href="#" class="home__new-items">
+                                <div class="home__new-item">
+                                    <div class="home__new-item-img">
+                                        <img src="/Access/Images/new4.png" alt="Tin Tức Xe Máy Điện"
+                                            class="home__new-item-link">
+                                    </div>
+                                    <h4 class="home__new-item-name">Mua Xe Máy Điện Ở Đâu Uy Tín Chất Lượng Nhất?
+                                    </h4>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col l-4 m-6 c-12">
+                            <a href="#" class="home__new-items">
+                                <div class="home__new-item">
+                                    <div class="home__new-item-img">
+                                        <img src="/Access/Images/new5.jpg" alt="Tin Tức Xe Máy Điện"
+                                            class="home__new-item-link">
+                                    </div>
+                                    <h4 class="home__new-item-name">Mua Xe Máy Điện Ở Đâu Uy Tín Chất Lượng Nhất?
+                                    </h4>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="new__buttons">
+                        <button class="new__buttons-prev">
+                            < </button>
+                                <button class="new__buttons-next">></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- footer -->
+        <footer class="footer">
+            <div class="grid wide">
+                <div class="row">
+                    <div class="col l-3 m-6 c-12">
+                        <h3 class="footer__heading">CHĂM SÓC KHÁCH HÀNH</h3>
+                        <ul class="footer__list">
+                            <li class="footer__item">
+                                <a href="#" class="footer__item-link">Trung tâm trợ giúp</a>
+                            </li>
+                            <li class="footer__item">
+                                <a href="#" class="footer__item-link">Xe máy điện</a>
+                            </li>
+                            <li class="footer__item">
+                                <a href="#" class="footer__item-link">Xe đạp điện</a>
+                            </li>
+                            <li class="footer__item">
+                                <a href="#" class="footer__item-link">Hướng dẫn mua hàng</a>
+                            </li>
+                            <li class="footer__item">
+                                <a href="#" class="footer__item-link">Chính sách đổi trả</a>
+                            </li>
+                            <li class="footer__item">
+                                <a href="#" class="footer__item-link">Hướng dẫn thanh toán</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="col l-3 m-6 c-12">
+                        <h3 class="footer__heading">VỀ XE ĐIỆN XANH</h3>
+                        <ul class="footer__list">
+                            <li class="footer__item">
+                                <a href="#" class="footer__item-link">Giới thiệu về Xe Điện Xanh</a>
+                            </li>
+                            <li class="footer__item">
+                                <a href="#" class="footer__item-link">Tuyển dụng</a>
+                            </li>
+                            <li class="footer__item">
+                                <a href="#" class="footer__item-link">Điều khoản Xe Điện Xanh</a>
+                            </li>
+                            <li class="footer__item">
+                                <a href="#" class="footer__item-link">Chính sách bảo mật</a>
+                            </li>
+                            <li class="footer__item">
+                                <a href="#" class="footer__item-link">Chính hãng</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="col l-3 m-6 c-12">
+                        <div class="contact">
+                            <h3 class="footer__heading">KẾT NỐI VỚI CHÚNG TÔI</h3>
+                            <ul class="footer__list">
+                                <li class="footer__item">
+                                    <a href="#" class="footer__item-link">
+                                        <i class="footer__item-icon fab fa-facebook"></i>
+                                        Facebook
+                                    </a>
+                                </li>
+                                <li class="footer__item">
+                                    <a href="#" class="footer__item-link">
+                                        <i class="footer__item-icon fab fa-instagram"></i>
+                                        Instagram
+                                    </a>
+                                </li>
+                                <li class="footer__item">
+                                    <a href="#" class="footer__item-link">
+                                        <i class="footer__item-icon fab fa-linkedin"></i>
+                                        LinkedIn
+                                    </a>
+                                </li>
+                                <li class="footer__item">
+                                    <a href="#" class="footer__item-link">
+                                        <i class="footer__item-icon fab fa-twitter"></i>
+                                        Twitter
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="pays">
+                            <h3 class="footer__heading">PHƯƠNG THỨC THANH TOÁN</h3>
+                            <ul class="footer__list">
+                                <li class="footer__item">
+                                    <a href="#" class="footer__item-link">
+                                        <i class="footer__item-icon fab fa-cc-visa"></i>
+                                        Visa
+                                    </a>
+                                </li>
+                                <li class="footer__item">
+                                    <a href="#" class="footer__item-link">
+                                        <i class="footer__item-icon fab fa-cc-mastercard"></i>
+                                        MasterCard
+                                    </a>
+                                </li>
+                                <li class="footer__item">
+                                    <a href="#" class="footer__item-link">
+                                        <i class="footer__item-icon fab fa-cc-jcb"></i>
+                                        JCB
+                                    </a>
+                                </li>
+                                <li class="footer__item">
+                                    <a href="#" class="footer__item-link">
+                                        <i class="footer__item-icon fab fa-cc-paypal"></i>
+                                        PayPal
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- contact -->
+                    <div class="col l-3 m-6 c-12">
+                        <h3 class="footer__heading">LIÊN HỆ</h3>
+                        <ul class="footer__list">
+                            <li class="footer__item">
+                                <a href="#" class="footer__item-link footer__item-link--text">
+                                    <i class="footer__item-icon fas fa-phone-alt"></i>
+                                    Holine 1: 0123 456 789.
+                                </a>
+                            </li>
+                            <li class="footer__item">
+                                <a href="#" class="footer__item-link footer__item-link--text">
+                                    <i class="footer__item-icon fas fa-phone-alt"></i>
+                                    Hotline 2: 0123 456 789
+                                </a>
+                            </li>
+                            <li class="footer__item">
+                                <a href="#" class="footer__item-link footer__item-link--text">
+                                    <i class="footer__item-icon fas fa-envelope"></i>
+                                    Email: xedienxanh@gmail.com
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer__bottom">
+                    <div class="footer__bottom-confirm">
+                        <img class=" wp-image-54 aligncenter"
+                            src="https://smbvietnam.vn/wp-content/uploads/2022/11/logoSaleNoti-300x113.png" alt=""
+                            width="186" height="70">
+                    </div>
+                    <p class="footer__bottom-address">
+                        Địa chỉ: 123 Đường Nhổn, Bắc Từ Liêm, TP. Hà Nội
+                    </p>
+                    <p class="footer__bottom-text">© 2024 - Bản quyền thuộc về Công ty Xe Điện Xanh</p>
+                </div>
+            </div>
+        </footer>
+        <!-- Register/Login -->
+        <div class="modal">
+            <div class="modal__overlay"></div>
+            <div class="modal__body">
+                <div class="Register">
+                    <form action="" class="auth-form" id="form-1">
+                        <div class="auth-form__container">
+                            <div class="auth-form__closeForm">
+                                <i class="auth-form__closeForm-icon fa-solid fa-circle-xmark"></i>
+                            </div>
+                            <div class="auth-form__header">
+                                <h3 class="auth-form__heading">ĐĂNG KÝ</h3>
+                            </div>
+                            <div class="form-notification" id="register-notification">
+                                <div class="form-notification-icon">✓</div>
+                                <div class="form-notification-content">
+                                    <div class="form-notification-title">Tiêu đề</div>
+                                    <div class="form-notification-message">Nội dung thông báo</div>
+                                </div>
+                                <button type="button" class="form-notification-close">×</button>
+                            </div>
+                            <div class="auth-form__form">
+                                <div class="auth-form__group">
+                                    <span class="auth-form__label">Họ&Tên</span>
+                                    <input type="text" name="fullname" class="auth-form__input" placeholder="Họ và tên"
+                                        id="fullname">
+                                    <span class="form-message"></span>
+                                </div>
+                                <div class="auth-form__group">
+                                    <span class="auth-form__label">SDT/Email</span>
+                                    <input type="text" name="email" class="auth-form__input" placeholder="Email/sdt"
+                                        id="email">
+                                    <span class="form-message"></span>
+                                </div>
+                                <div class="auth-form__group">
+                                    <span class="auth-form__label">Mật Khẩu</span>
+                                    <input type="password" name="password" class="auth-form__input"
+                                        placeholder="Mật khẩu" id="password">
+                                    <span class="form-message"></span>
+                                </div>
+                                <div class="auth-form__group">
+                                    <span class="auth-form__label">Nhập lại mật khẩu</span>
+                                    <input type="password" class="auth-form__input" placeholder="Nhập lại mật khẩu"
+                                        id="password_confirmation">
+                                    <span class="form-message"></span>
+                                </div>
+                                <div class="auth-form__group otp-group">
+                                    <label class="auth-form__label">Mã OTP</label>
+                                    <input type="text" name="otp" id="otp" class="auth-form__input"
+                                        placeholder="Nhập mã 6 số từ email" maxlength="6">
+                                    <span class="form-message"></span>
+                                </div>
+                            </div>
+                            <ul class="auth-form__condition">
+                                <span class="auth-form__title">Mật khẩu bao gồm</span>
+                                <li class="auth-form__condition-item">
+                                    <i class="auth-form__condition-item-icon fa-solid fa-check"></i>
+                                    Ít nhất 8 ký tự
+                                </li>
+                                <li class="auth-form__condition-item">
+                                    <i class="auth-form__condition-item-icon fa-solid fa-check"></i>
+                                    Chứa chữ và số (ít nhất 1 chữ hoa và 1 chữ thường )
+                                </li>
+                                <li class="auth-form__condition-item">
+                                    <i class="auth-form__condition-item-icon fa-solid fa-check"></i>
+                                    Chứa ký tự đặc biệt
+                                </li>
+                            </ul>
+                            <div class="auth-form__clause">
+                                <input type="checkbox" name="condition" class="auth-form__checkbox"
+                                    placeholder="Yes/No">
+                                <p class="auth-form__clause-text">
+                                    Bằng việc đăng ký, bạn đã đồng ý với Xe Điện Xanh về
+                                    <a href="#" class="auth-form__clause-link">Điều khoản dịch vụ</a> &
+                                    <a href="#" class="auth-form__clause-link">Chính sách bảo mật</a> Của Công ty chúng
+                                    tôi
+                                </p>
+                                <span class="form-message"></span>
+                            </div>
+
+                            <div class="auth-form__controls">
+                                <button class="btn btn--login">ĐĂNG KÝ</button>
+                            </div>
+                            <div class="auth-form__socials">
+                                <span class="auth-form__or">Hoặc đăng ký với</span>
+                                <a href="#" class="auth-form__socials--facebook btn btn--with-icon">
+                                    <i class="auth-form__socials-icon fa-brands fa-facebook"></i>
+                                    <btn class="auth-form__socials-title">Facebook</btn>
+                                </a>
+                                <a href="#" class="auth-form__socials--google btn btn--with-icon">
+                                    <i class="auth-form__socials-icon fa-brands fa-google"></i>
+                                    <btn class="auth-form__socials-title">Google</btn>
+                                </a>
+                            </div>
+                            <span class="auth-form__redirect">
+                                Bạn đã có tài khoản?
+                                <a href="#" class="auth-form__redirect-link auth-form__switch-to-login">Đăng Nhập</a>
+                            </span>
+                        </div>
+                    </form>
+                </div>
+                <div class="Login">
+                    <form action="" class="auth-form">
+                        <div class="auth-form__container">
+                            <div class="auth-form__closeForm">
+                                <i class="auth-form__closeForm-icon fa-solid fa-circle-xmark"></i>
+                            </div>
+                            <div class="auth-form__header">
+                                <h3 class="auth-form__heading"> ĐĂNG NHẬP</h3>
+                            </div>
+                            <div class="form-notification" id="login-notification">
+                                <div class="form-notification-icon">✓</div>
+                                <div class="form-notification-content">
+                                    <div class="form-notification-title">Tiêu đề</div>
+                                    <div class="form-notification-message">Nội dung thông báo</div>
+                                </div>
+                                <button type="button" class="form-notification-close">×</button>
+                            </div>
+
+                            <div class="auth-form__form">
+                                <div class="auth-form__group">
+                                    <span class="auth-form__label">SDT/Email</span>
+                                    <input type="text" class="auth-form__input" placeholder="Email/sdt">
+                                </div>
+                                <div class="auth-form__group">
+                                    <span class="auth-form__label">Mật Khẩu</span>
+                                    <input type="password" class="auth-form__input" placeholder="Nhập mật khẩu của bạn">
+                                </div>
+                            </div>
+                            <div class="auth-form__controls">
+                                <button class="btn btn--login">ĐĂNG NHẬP</button>
+                            </div>
+                            <span class="auth-form__forgotpassword">Quên mật khẩu</span>
+                            <div class="auth-form__socials">
+                                <span class="auth-form__or">Hoặc đăng nhập với</span>
+                                <a href="#" class="auth-form__socials--facebook btn btn--with-icon">
+                                    <i class="auth-form__socials-icon fa-brands fa-facebook"></i>
+                                    <btn class="auth-form__socials-title">Facebook</btn>
+                                </a>
+                                <a href="#" class="auth-form__socials--google btn btn--with-icon">
+                                    <i class="auth-form__socials-icon fa-brands fa-google"></i>
+                                    <btn class="auth-form__socials-title">Google</btn>
+                                </a>
+                            </div>
+                            <span class="auth-form__redirect">
+                                Bạn chưa có tài khoản?
+                                <a href="#" class="auth-form__redirect-link auth-form__switch-to-register">Đăng ký</a>
+                            </span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Validator Form  -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mong muốn của chúng ta
+            Validator({
+                form: '#form-1',
+                formInputSelector: '.auth-form__input',
+                formGroupSelector: '.auth-form__group',
+                errorSelector: '.form-message',
+                rules: [
+                    Validator.isRequired('#fullname', 'Vui lòng nhập tên đầy đủ của bạn'),
+                    Validator.isRequired('#email'),
+                    Validator.isEmail('#email'),
+                    Validator.isRequired('#password', 'Vui lòng nhập mật khẩu'),
+                    Validator.isStrongPassword('#password', 'Mật khẩu phải có ít nhất 1 chữ hoa, 1 chữ thường và 1 số'),
+                    Validator.minLength('#password', 8),
+                    Validator.isRequired('#password_confirmation'),
+                    Validator.isConfirmed('#password_confirmation', function () {
+                        return document.querySelector('#form-1 #password').value;
+                    }, 'Mật khẩu nhập lại không chính xác')
+                ],
+                onSubmit: function (data) {
+                    // Call API
+                    console.log(data);
+                }
+            });
+        });
+    </script>
+    <!-- <script src="/FrontEnd/Js/navigation.js"></script> -->
+    <script src="/FrontEnd/Js/spa_navigation.js"></script>
+    <script src="/FrontEnd/Js/login.js"></script>
+    <script src="/FrontEnd/Js/main.js"></script>
+    <script src="/FrontEnd/Js/product.js"></script>
+    <script src="/FrontEnd/Js/new.js"></script>
+
+    <!-- Banner Dynamic Script -->
+    <script src="/FrontEnd/Js/banner-dynamic.js"></script>
+
+    <script src="/FrontEnd/Js/homepage-news.js"></script>
+</body>
+
+</html>

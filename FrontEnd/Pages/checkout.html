@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán</title>
+    <style>
+        .checkout-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .checkout-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .checkout-header h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .checkout-steps {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 24px;
+        }
+
+        .checkout-step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #999;
+        }
+
+        .checkout-step.active {
+            color: #4a90e2;
+            font-weight: 600;
+        }
+
+        .checkout-step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .checkout-step.active .checkout-step-number {
+            background: #4a90e2;
+            color: white;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 968px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .checkout-form-section {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .form-group label .required {
+            color: #ff4444;
+            margin-left: 4px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4a90e2;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .payment-methods {
+            display: grid;
+            gap: 12px;
+        }
+
+        .payment-method {
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .payment-method:hover {
+            border-color: #4a90e2;
+            background: #f8f9ff;
+        }
+
+        .payment-method input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .payment-method-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .payment-method-info {
+            flex: 1;
+        }
+
+        .payment-method-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .payment-method-desc {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .order-summary {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 20px;
+        }
+
+        .order-summary-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .order-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .order-item-info {
+            flex: 1;
+        }
+
+        .order-item-name {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .order-item-quantity {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .order-item-price {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4a90e2;
+            text-align: right;
+        }
+
+        .order-summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .order-summary-row.total {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 2px solid #f0f0f0;
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .order-summary-row.total .amount {
+            color: #4a90e2;
+        }
+
+        .checkout-button {
+            width: 100%;
+            padding: 16px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .checkout-button:hover {
+            background: #357abd;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+
+        .checkout-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .back-to-cart {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #4a90e2;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+
+        .back-to-cart:hover {
+            color: #357abd;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px;
+            background: #f0f7ff;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #4a90e2;
+            margin-top: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="checkout-container">
+        <!-- Header -->
+        <div class="checkout-header">
+            <a href="#cart" class="back-to-cart">
+                <i class="fas fa-arrow-left"></i>
+                Quay lại giỏ hàng
+            </a>
+            <h1>
+                <i class="fas fa-credit-card"></i>
+                Thanh toán đơn hàng
+            </h1>
+
+            <div class="checkout-steps">
+                <div class="checkout-step">
+                    <div class="checkout-step-number">1</div>
+                    <span>Giỏ hàng</span>
+                </div>
+                <div class="checkout-step active">
+                    <div class="checkout-step-number">2</div>
+                    <span>Thanh toán</span>
+                </div>
+                <div class="checkout-step">
+                    <div class="checkout-step-number">3</div>
+                    <span>Hoàn tất</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="checkout-grid">
+            <!-- Left Column: Forms -->
+            <div class="checkout-left">
+                <!-- Customer Info -->
+                <div class="checkout-form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-user"></i>
+                        Thông tin người nhận
+                    </h3>
+
+                    <div class="form-group">
+                        <label>Họ và tên <span class="required">*</span></label>
+                        <input type="text" id="fullname" placeholder="Nhập họ và tên" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Số điện thoại <span class="required">*</span></label>
+                        <input type="tel" id="phone" placeholder="Nhập số điện thoại" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="Nhập email (tùy chọn)">
+                    </div>
+                </div>
+
+                <!-- Shipping Address -->
+                <div class="checkout-form-section" style="margin-top: 20px;">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Địa chỉ giao hàng
+                    </h3>
+
+                    <div class="form-group">
+                        <label>Tỉnh/Thành phố <span class="required">*</span></label>
+                        <select id="province" required>
+                            <option value="">Chọn Tỉnh/Thành phố</option>
+                            <option value="Hà Nội">Hà Nội</option>
+                            <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                            <option value="Đà Nẵng">Đà Nẵng</option>
+                            <option value="Hải Phòng">Hải Phòng</option>
+                            <option value="Cần Thơ">Cần Thơ</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quận/Huyện <span class="required">*</span></label>
+                        <select id="district" required>
+                            <option value="">Chọn Quận/Huyện</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phường/Xã <span class="required">*</span></label>
+                        <select id="ward" required>
+                            <option value="">Chọn Phường/Xã</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Địa chỉ cụ thể <span class="required">*</span></label>
+                        <textarea id="address" placeholder="Số nhà, tên đường..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ghi chú đơn hàng</label>
+                        <textarea id="note"
+                            placeholder="Ghi chú về đơn hàng, ví dụ: thời gian hay chỉ dẫn địa điểm giao hàng chi tiết hơn"></textarea>
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="checkout-form-section" style="margin-top: 20px;">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-wallet"></i>
+                        Phương thức thanh toán
+                    </h3>
+
+                    <div class="payment-methods">
+                        <label class="payment-method">
+                            <input type="radio" name="payment_method" value="cod" checked>
+                            <div class="payment-method-icon">💵</div>
+                            <div class="payment-method-info">
+                                <div class="payment-method-name">Thanh toán khi nhận hàng (COD)</div>
+                                <div class="payment-method-desc">Thanh toán bằng tiền mặt khi nhận hàng</div>
+                            </div>
+                        </label>
+
+                        <label class="payment-method">
+                            <input type="radio" name="payment_method" value="banking">
+                            <div class="payment-method-icon">🏦</div>
+                            <div class="payment-method-info">
+                                <div class="payment-method-name">Chuyển khoản ngân hàng</div>
+                                <div class="payment-method-desc">Chuyển khoản qua ngân hàng hoặc ví điện tử</div>
+                            </div>
+                        </label>
+
+                        <label class="payment-method">
+                            <input type="radio" name="payment_method" value="momo">
+                            <div class="payment-method-icon">📱</div>
+                            <div class="payment-method-info">
+                                <div class="payment-method-name">Ví MoMo</div>
+                                <div class="payment-method-desc">Thanh toán qua ví điện tử MoMo</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Order Summary -->
+            <div class="checkout-right">
+                <div class="order-summary">
+                    <h3 class="order-summary-title">Đơn hàng của bạn</h3>
+
+                    <div id="orderItems" class="order-items">
+                        <!-- Order items will be loaded here -->
+                    </div>
+
+                    <div class="order-summary-details">
+                        <div class="order-summary-row">
+                            <span>Tạm tính:</span>
+                            <span id="subtotal">0đ</span>
+                        </div>
+                        <div class="order-summary-row">
+                            <span>Phí vận chuyển:</span>
+                            <span id="shipping">30,000đ</span>
+                        </div>
+                        <div class="order-summary-row total">
+                            <span>Tổng cộng:</span>
+                            <span class="amount" id="total">0đ</span>
+                        </div>
+                    </div>
+
+                    <button class="checkout-button" id="placeOrderBtn">
+                        <i class="fas fa-check-circle"></i>
+                        Đặt hàng
+                    </button>
+
+                    <div class="security-note">
+                        <i class="fas fa-lock"></i>
+                        <span>Thông tin của bạn được bảo mật an toàn</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

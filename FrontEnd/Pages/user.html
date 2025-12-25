@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ người dùng</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        display: flex;
+        border-radius: 4px;
+        box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .sidebar {
+        width: 260px;
+        background: #fff;
+        height: 100vh;
+        padding: 20px;
+        border-right: 1px solid #ddd;
+    }
+
+    .sidebar h2 {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    .sidebar a {
+        display: block;
+        padding: 12px;
+        margin-bottom: 8px;
+        text-decoration: none;
+        color: #333;
+        border-radius: 4px;
+    }
+
+    .sidebar a.active, .sidebar a:hover {
+        background: #ffe7d6;
+        color: #ff5722;
+    }
+
+.profile-container {
+    width: 40%;
+    margin: 40px;
+}
+.change-btn {
+    display: inline-block;
+    margin-top: 10px;
+    color: mediumaquamarine;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.change-btn:hover {
+    text-decoration: underline;
+}
+.subtitle {
+    margin-top: -10px;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    font-size: 16px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+input:focus, select:focus {
+    border-color: mediumaquamarine;
+    outline: none;
+}
+
+#btn-save {
+    background: mediumaquamarine;
+    color: white;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.avatar-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#avatar-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: #fff;
+}
+</style>
+</head>
+<body>
+    <div class="container">
+
+    <div class="sidebar">
+        <div class="username">
+            <img id="preview" src="https://cdn-icons-png.flaticon.com/512/149/149071.png"width="40">
+        </div>
+            <a href="user.html" class="active" style="color:mediumaquamarine;">Hồ sơ</a>
+            <a href="address.html" >Địa chỉ</a>
+            <a href="password.html">Đổi mật khẩu</a>
+    </div>
+
+    <div class="profile-container">
+    <h2>Hồ Sơ Của Tôi</h2>
+    <p class="subtitle">Quản lý thông tin hồ sơ để bảo vệ tài khoản</p>
+
+    <form id="profile-form">
+        <div class="avatar-section">
+            <img id="avatar-preview" src="default-avatar.png" alt="avatar" width="200">
+
+            <input type="file" id="avatar" accept="image/*" hidden>
+
+            <label for="avatar" class="change-btn">Thay đổi</label>
+        </div>
+
+        <div class="form-group">
+            <label for="username">Tên đăng nhập</label>
+            <input type="text" id="username" placeholder="Nhập tên đăng nhập">
+        </div>
+
+        <div class="form-group">
+            <label for="fullname">Họ và tên</label>
+            <input type="text" id="fullname" placeholder="Nhập họ và tên">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Nhập email">
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Số điện thoại</label>
+            <input type="text" id="phone" placeholder="Nhập số điện thoại">
+        </div>
+        <div class="form-group">
+            <label for="birthday">Ngày sinh</label>
+            <input type="date" id="birthday">
+        </div>
+
+        <div class="form-group">
+            <label for="gender">Giới tính</label>
+            <select id="gender">
+                <option value="">-- Chọn giới tính --</option>
+                <option value="male">Nam</option>
+                <option value="female">Nữ</option>
+                <option value="other">Khác</option>
+            </select>
+        </div>
+        <button type="submit" id="btn-save">Lưu thay đổi</button>
+    </form>
+</div>
+
+<script>
+// Dữ liệu lấy từ backend
+const user = {
+    username: "sonnguyen",
+    fullname: "Nguyễn Ngọc Sơn",
+    email: "son@example.com",
+    phone: "0901234567",
+    gender: "male",
+    birthday: "2002-10-14",
+    avatar: ""
+};
+
+// Gán dữ liệu vào form
+document.getElementById("username").value = user.username;
+document.getElementById("fullname").value = user.fullname;
+document.getElementById("email").value = user.email;
+document.getElementById("phone").value = user.phone;
+document.getElementById("gender").value = user.gender;
+document.getElementById("birthday").value = user.birthday;
+
+if (user.avatar) {
+    document.getElementById("avatar-preview").src = user.avatar;
+}
+</script>
+</body>
+</html>

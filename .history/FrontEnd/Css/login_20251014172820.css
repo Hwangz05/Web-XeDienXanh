@@ -1,0 +1,30 @@
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal__overlay {}
+
+.modal__body {}
+
+.auth-form {}
+
+.btn {}
+
+.auth-form__container {}
+
+.auth-form__header {}
+
+.auth-form__heading {}
+
+.auth-form__label {}
+
+.auth-form__input {}
+
+.auth-form__controls {}
+
+.auth-form__forgotpassword {}
+
+.auth-form__socials {}

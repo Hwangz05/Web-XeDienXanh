@@ -1,0 +1,507 @@
+/**
+ * ============================================================
+ * SPA NAVIGATION - FIXED (Sửa lỗi cart navigation)
+ * ============================================================
+ */
+
+document.addEventListener("DOMContentLoaded", function () {
+  console.log('🚀 SPA Navigation starting...');
+
+  const appContent = document.getElementById("app-content");
+  const staticContent = document.querySelector(".app__container");
+  const banner = document.querySelector(".banner");
+
+  if (!appContent) {
+    console.error('❌ ERROR: #app-content not found in DOM');
+    return;
+  }
+
+  console.log('✅ App content container found');
+
+  // ============================================================
+  // LOADING OVERLAY
+  // ============================================================
+  function createLoadingOverlay() {
+    const overlay = document.createElement('div');
+    overlay.className = 'page-loading-overlay';
+    overlay.innerHTML = `
+      <div class="loading-content">
+        <div class="loading-spinner">
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring"></div>
+        </div>
+        <p class="loading-text">Đang tải trang...</p>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    setTimeout(() => overlay.classList.add('active'), 10);
+    return overlay;
+  }
+
+  function removeLoadingOverlay(overlay) {
+    if (!overlay) return;
+    overlay.classList.remove('active');
+    setTimeout(() => {
+      if (overlay.parentNode) {
+        overlay.remove();
+      }
+    }, 400);
+  }
+
+  // ============================================================
+  // CONTENT TOGGLE
+  // ============================================================
+  function toggleStaticContent(show) {
+    if (show) {
+      if (staticContent) {
+        staticContent.style.display = 'block';
+        staticContent.classList.add('fade-in');
+        staticContent.classList.remove('fade-out');
+      }
+      if (banner) {
+        banner.style.display = 'block';
+        banner.classList.add('fade-in');
+        banner.classList.remove('fade-out');
+      }
+      appContent.style.display = 'none';
+      appContent.classList.remove('fade-in');
+    } else {
+      if (staticContent) {
+        staticContent.classList.remove('fade-in');
+        staticContent.classList.add('fade-out');
+        setTimeout(() => {
+          staticContent.style.display = 'none';
+          staticContent.classList.remove('fade-out');
+        }, 300);
+      }
+      if (banner) {
+        banner.classList.remove('fade-in');
+        banner.classList.add('fade-out');
+        setTimeout(() => {
+          banner.style.display = 'none';
+          banner.classList.remove('fade-out');
+        }, 300);
+      }
+      appContent.style.display = 'block';
+    }
+  }
+
+  // ============================================================
+  // SCRIPT LOADER
+  // ============================================================
+  function loadAndExecuteScript(src) {
+    return new Promise((resolve, reject) => {
+      const scriptName = src.split('/').pop().split('?')[0];
+      console.log(`📥 Loading script: ${scriptName}`);
+
+      const oldScripts = document.querySelectorAll(`script[src*="${scriptName}"]`);
+      oldScripts.forEach(s => {
+        console.log(`🗑️ Removing old script: ${s.src}`);
+        s.remove();
+      });
+
+      fetch(src + '?nocache=' + Date.now())
+        .then(response => {
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${src}`);
+          }
+          return response.text();
+        })
+        .then(code => {
+          try {
+            eval(code);
+            console.log(`✅ Script executed: ${scriptName}`);
+            resolve();
+          } catch (error) {
+            console.error(`❌ Error executing ${scriptName}:`, error);
+            reject(error);
+          }
+        })
+        .catch(error => {
+          console.error(`❌ Error loading ${scriptName}:`, error);
+          reject(error);
+        });
+    });
+  }
+
+  // ============================================================
+  // PAGE SCRIPTS INITIALIZATION
+  // ============================================================
+  async function initializePageScripts(page) {
+    console.log(`🔧 Initializing scripts for page: ${page}`);
+
+    try {
+      switch (page) {
+        case 'News':
+          console.log('📰 Loading News page scripts...');
+          await loadAndExecuteScript('/FrontEnd/Js/news-dynamic.js');
+          await new Promise(resolve => setTimeout(resolve, 500));
+          if (typeof window.initNewsPage === 'function') {
+            await window.initNewsPage();
+            console.log('✅ News page initialized');
+          }
+          break;
+
+        case 'news-detail':
+          console.log('📄 Loading News Detail page scripts...');
+          await loadAndExecuteScript('/FrontEnd/Js/news-detail.js');
+          await new Promise(resolve => setTimeout(resolve, 500));
+          if (typeof window.initNewsDetailPage === 'function') {
+            await window.initNewsDetailPage();
+            console.log('✅ News detail page initialized');
+          }
+          break;
+
+        case 'products':
+          console.log('🛍 Loading Products page scripts...');
+          await loadAndExecuteScript('/FrontEnd/Js/products-dynamic.js');
+          await new Promise(resolve => setTimeout(resolve, 500));
+          if (typeof window.initProductsPage === 'function') {
+            await window.initProductsPage();
+            console.log('✅ Products page initialized');
+          }
+          break;
+
+        case 'product-detail':
+          console.log('🔍 Loading Product Detail page scripts...');
+          await loadAndExecuteScript('/FrontEnd/Js/product-detail-dynamic.js');
+          await new Promise(resolve => setTimeout(resolve, 500));
+          if (typeof window.initProductDetailPage === 'function') {
+            await window.initProductDetailPage();
+            console.log('✅ Product detail page initialized');
+          }
+          break;
+
+        case 'cart':
+          console.log('🛒 Loading Cart page scripts...');
+          await loadAndExecuteScript('/FrontEnd/Js/cart-dynamic.js');
+          await new Promise(resolve => setTimeout(resolve, 500));
+          if (typeof window.initCartPage === 'function') {
+            await window.initCartPage();
+            console.log('✅ Cart page initialized');
+          }
+          break;
+
+        case 'warranty':
+          console.log('🛡️ Loading Warranty page scripts...');
+          await loadAndExecuteScript('/FrontEnd/Js/warranty-dynamic.js');
+          await new Promise(resolve => setTimeout(resolve, 500));
+          if (typeof window.initWarrantyPage === 'function') {
+            await window.initWarrantyPage();
+            console.log('✅ Warranty page initialized');
+          }
+          break;
+
+        case 'user':
+          console.log('👤 Loading User Profile page scripts...');
+          await loadAndExecuteScript('/FrontEnd/Js/user-dynamic.js');
+          await new Promise(resolve => setTimeout(resolve, 500));
+          if (typeof window.initUserPage === 'function') {
+            await window.initUserPage();
+            console.log('✅ User profile page initialized');
+          }
+          break;
+
+        case 'address':
+          console.log('📍 Loading Address page scripts...');
+          await loadAndExecuteScript('/FrontEnd/Js/address-dynamic.js');
+          await new Promise(resolve => setTimeout(resolve, 500));
+          if (typeof window.initAddressPage === 'function') {
+            await window.initAddressPage();
+            console.log('✅ Address page initialized');
+          }
+          break;
+
+        case 'password':
+          console.log('🔒 Loading Password page scripts...');
+          await loadAndExecuteScript('/FrontEnd/Js/password-dynamic.js');
+          await new Promise(resolve => setTimeout(resolve, 500));
+          if (typeof window.initPasswordPage === 'function') {
+            await window.initPasswordPage();
+            console.log('✅ Password page initialized');
+          }
+          break;
+
+        default:
+          console.log(`ℹ️ No special scripts for page: ${page}`);
+      }
+    } catch (error) {
+      console.error(`❌ Error initializing page ${page}:`, error);
+      throw error;
+    }
+  }
+
+  // ============================================================
+  // PAGE LOADER
+  // ============================================================
+  async function loadPage(page) {
+    console.log(`\n📄 ========== LOADING PAGE: ${page} ==========`);
+    const loadingOverlay = createLoadingOverlay();
+
+    try {
+      console.log('🔴 Hiding homepage content...');
+      toggleStaticContent(false);
+      await new Promise(resolve => setTimeout(resolve, 300));
+
+      appContent.innerHTML = `
+        <div class="skeleton-loading">
+          <div class="skeleton-header"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-grid">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </div>
+      `;
+
+      const possibleUrls = [
+        `/FrontEnd/Pages/${page}.html`,
+        `../Pages/${page}.html`,
+        `/Pages/${page}.html`
+      ];
+
+      console.log('🔍 Trying to load HTML...');
+      let response = null;
+      let successUrl = null;
+
+      for (let url of possibleUrls) {
+        try {
+          console.log(`   → ${url}`);
+          const res = await fetch(url);
+          if (res.ok) {
+            response = res;
+            successUrl = url;
+            console.log(`   ✅ Found at: ${url}`);
+            break;
+          }
+        } catch (e) {
+          console.log(`   ❌ Not found: ${url}`);
+          continue;
+        }
+      }
+
+      if (!response) {
+        throw new Error(`Cannot find HTML file for page: ${page}\nTried: ${possibleUrls.join(', ')}`);
+      }
+
+      console.log('📥 Loading HTML content...');
+      const html = await response.text();
+
+      appContent.classList.add('fade-out');
+      await new Promise(resolve => setTimeout(resolve, 200));
+
+      appContent.innerHTML = html;
+
+      appContent.classList.remove('fade-out');
+      appContent.classList.add('fade-in');
+
+      removeLoadingOverlay(loadingOverlay);
+
+      const currentHash = window.location.hash.substring(1);
+      const currentPage = currentHash.split('?')[0];
+      if (currentPage !== page) {
+        window.history.pushState({ page }, "", window.location.hash || `#${page}`);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      console.log('🔧 Initializing page scripts...');
+      await initializePageScripts(page);
+
+      setTimeout(() => {
+        const elements = appContent.querySelectorAll('.product-card, .news-card, .home__product-item, .home__new-item');
+        elements.forEach((el, index) => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(20px)';
+          setTimeout(() => {
+            el.style.transition = 'all 0.5s ease';
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+          }, index * 100);
+        });
+      }, 100);
+
+      console.log(`✅ Page ${page} loaded successfully!\n`);
+
+    } catch (err) {
+      console.error('❌ ERROR loading page:', err);
+      removeLoadingOverlay(loadingOverlay);
+
+      appContent.innerHTML = `
+        <div class="error-page fade-in">
+          <div class="error-icon">⚠️</div>
+          <h2>Không tìm thấy trang</h2>
+          <p>${err.message}</p>
+          <button onclick="window.location.hash=''" class="error-button">
+            <i class="fas fa-home"></i> Về trang chủ
+          </button>
+        </div>
+      `;
+      appContent.classList.add('fade-in');
+    }
+  }
+
+  // ============================================================
+  // HOME PAGE
+  // ============================================================
+  function showHomePage() {
+    console.log('\n🏠 ========== SHOWING HOME PAGE ==========');
+    const loadingOverlay = createLoadingOverlay();
+
+    if (appContent.innerHTML) {
+      appContent.classList.add('fade-out');
+      setTimeout(() => {
+        appContent.innerHTML = '';
+        appContent.classList.remove('fade-out');
+      }, 300);
+    }
+
+    setTimeout(() => {
+      toggleStaticContent(true);
+      removeLoadingOverlay(loadingOverlay);
+      window.history.pushState({ page: 'home' }, "", window.location.pathname);
+      updateActiveMenuItem('Trang Chủ');
+      console.log('✅ Home page displayed\n');
+    }, 400);
+  }
+
+  // ============================================================
+  // MENU ACTIVE STATE
+  // ============================================================
+  function updateActiveMenuItem(text) {
+    console.log(`🎯 Setting active menu: ${text}`);
+
+    document.querySelectorAll(".header__navbar-item").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    const targetLink = Array.from(document.querySelectorAll(".header__navbar-item-link"))
+      .find(link => link.textContent.trim().includes(text));
+
+    if (targetLink) {
+      targetLink.closest(".header__navbar-item").classList.add("active");
+    }
+  }
+
+  // ============================================================
+  // HEADER NAVIGATION
+  // ============================================================
+  document.querySelectorAll(".header__navbar-item-link").forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      const linkText = e.currentTarget.textContent.trim().replace(/\s+/g, ' ');
+      console.log(`\n🖱️ ========== HEADER CLICK: ${linkText} ==========`);
+
+      updateActiveMenuItem(linkText);
+
+      if (linkText.includes("Trang Chủ")) {
+        showHomePage();
+        return;
+      }
+
+      const pageMap = {
+        "Sản Phẩm": "products",
+        "Tin Tức": "News",
+        "Bảo Hành": "warranty"
+      };
+
+      const page = pageMap[linkText];
+      if (page) {
+        console.log(`→ Navigating to: ${page}`);
+        window.location.hash = page;
+      } else {
+        console.warn(`⚠️ No mapping found for: ${linkText}`);
+        showHomePage();
+      }
+    });
+  });
+
+  // ============================================================
+  // ✅ FIX: CART ICON HANDLER - CHỈ ĐĂNG KÝ MỘT LẦN
+  // ============================================================
+  function setupCartIconHandler() {
+    const cartIcon = document.querySelector('.header__cart');
+    if (!cartIcon) {
+      console.warn('⚠️ Cart icon not found');
+      return;
+    }
+
+    // Remove all existing event listeners by cloning
+    const newCartIcon = cartIcon.cloneNode(true);
+    cartIcon.parentNode.replaceChild(newCartIcon, cartIcon);
+
+    // Add single event listener
+    newCartIcon.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      console.log('🛒 Cart icon clicked - navigating to cart');
+      window.location.hash = 'cart';
+    });
+
+    console.log('✅ Cart icon handler setup complete');
+  }
+
+  // Setup cart handler once at initialization
+  setupCartIconHandler();
+
+  // ============================================================
+  // HASH CHANGE HANDLER
+  // ============================================================
+  window.addEventListener("hashchange", function () {
+    const hash = window.location.hash.substring(1);
+    console.log(`\n🔗 ========== HASH CHANGED: ${hash || '(empty)'} ==========`);
+
+    if (!hash || hash === 'home') {
+      showHomePage();
+    } else {
+      const [page, queryString] = hash.split('?');
+      console.log(`→ Page: ${page}`);
+      if (queryString) {
+        console.log(`→ Query params: ${queryString}`);
+      }
+      loadPage(page);
+    }
+  });
+
+  // ============================================================
+  // POPSTATE HANDLER
+  // ============================================================
+  window.addEventListener("popstate", (e) => {
+    console.log("\n⬅️ ========== POPSTATE EVENT ==========");
+    console.log("State:", e.state);
+
+    if (e.state === null) {
+      console.log('→ State is null, letting hashchange handle it');
+      return;
+    }
+
+    const page = e.state?.page;
+    if (!page || page === 'home') {
+      showHomePage();
+    } else {
+      loadPage(page);
+    }
+  });
+
+  // ============================================================
+  // INITIAL PAGE LOAD
+  // ============================================================
+  console.log('\n🎬 ========== INITIAL PAGE LOAD ==========');
+  const hash = window.location.hash.substring(1);
+  console.log('Initial hash:', hash || '(empty - will show home)');
+
+  if (hash && hash !== 'home') {
+    const [page] = hash.split('?');
+    console.log(`→ Loading page: ${page}`);
+    loadPage(page);
+  } else {
+    console.log('→ Showing home page');
+    showHomePage();
+  }
+
+  console.log('\n✅ ========== SPA NAVIGATION INITIALIZED ==========\n');
+});

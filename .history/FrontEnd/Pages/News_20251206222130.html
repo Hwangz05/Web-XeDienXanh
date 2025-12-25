@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Electric Bike - Tin tức xe máy điện thông minh</title>
+  <link rel="stylesheet" href="/FrontEnd/Css/electric-bike-styles.css" />
+  <link rel="stylesheet" href="/FrontEnd/Css/news-dynamic-additions.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+
+<body>
+  <header class="main-header">
+    <div class="progress-bar"></div>
+    <nav class="nav-container">
+      <div class="nav-tabs">
+        <a href="#" class="tab active" data-category="all">Tin tức</a>
+        <a href="#" class="tab" data-category="SẢN PHẨM MỚI">Sản phẩm mới</a>
+        <a href="#" class="tab" data-category="CÔNG NGHỆ MỚI">Công nghệ pin</a>
+        <a href="#" class="tab" data-category="TRẠM SẠC">Trạm sạc</a>
+        <a href="#" class="tab" data-category="CỘNG ĐỒNG">Cộng đồng</a>
+        <a href="#" class="tab" data-category="ĐÁNH GIÁ">Đánh giá</a>
+        <a href="#" class="tab" data-category="KHUYẾN MÃI">Khuyến mãi</a>
+        <a href="#" class="tab" data-category="DỊCH VỤ">Dịch vụ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="main-article">
+        <!-- Content will be loaded by JavaScript -->
+        <div class="loading-spinner">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>Đang tải tin tức...</p>
+        </div>
+      </div>
+
+      <div class="statistics">
+        <div class="stat-item">
+          <i class="fas fa-charging-station"></i>
+          <span class="counter" data-target="500">0</span>
+          <p>Trạm sạc toàn quốc</p>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-battery-full"></i>
+          <span class="counter" data-target="8">0</span>
+          <p>Giờ sử dụng/lần sạc</p>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-users"></i>
+          <span class="counter" data-target="10000">0</span>
+          <p>Khách hàng tin dùng</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="news-grid">
+      <!-- News cards will be loaded here by JavaScript -->
+    </section>
+
+    <section class="tech-features">
+      <div class="tech-grid">
+        <div class="tech-item">
+          <i class="fas fa-tachometer-alt"></i>
+          <h3>Vận tốc tối đa</h3>
+          <p>80 km/h</p>
+        </div>
+        <div class="tech-item">
+          <i class="fas fa-road"></i>
+          <h3>Quãng đường</h3>
+          <p>120 km/lần sạc</p>
+        </div>
+        <div class="tech-item">
+          <i class="fas fa-bolt"></i>
+          <h3>Thời gian sạc</h3>
+          <p>2-3 giờ</p>
+        </div>
+        <div class="tech-item">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Bảo hành</h3>
+          <p>3 năm</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="newsletter-section">
+    <div class="newsletter-content">
+      <h2>Đăng ký nhận tin</h2>
+      <p>Cập nhật công nghệ và ưu đãi mới nhất về xe điện</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Nhập email của bạn" required />
+        <button type="submit">Đăng ký ngay</button>
+      </form>
+    </div>
+  </div>
+
+  <button class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="/FrontEnd/Js/news-dynamic.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,251 @@
+/* ============================================================
+   BANNER SLIDER - COMPLETE FIX
+   ============================================================ */
+
+/* ⭐ Banner wrapper - PHẢI CÓ WIDTH VÀ OVERFLOW */
+.banner {
+    position: relative;
+    width: 100%;
+    max-width: 100vw;
+    /* Không cho vượt quá màn hình */
+    overflow: hidden;
+    background: #f5f5f5;
+    margin-bottom: 30px;
+}
+
+/* ⭐ Slider container - ẨN PHẦN THỪA BÊN NGOÀI */
+.banner__slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    /* QUAN TRỌNG! */
+}
+
+/* ⭐ SLIDER LIST - Container chứa tất cả slides */
+.banner__slider-list {
+    display: flex;
+    /* Các slides nằm ngang */
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+/* ⭐ MỖI SLIDE ITEM - PHẢI CHIẾM ĐÚNG 100% WIDTH */
+.banner__slider-item {
+    min-width: 100%;
+    /* Chiếm full width */
+    width: 100%;
+    /* Đảm bảo không co lại */
+    flex-shrink: 0;
+    /* Không cho flex co lại */
+    position: relative;
+    height: 100%;
+}
+
+/* ⭐ Banner image - FIT VÀO CONTAINER */
+.banner__slider-img {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    max-height: 500px;
+    display: block;
+    object-fit: cover;
+    /* Cover để không bị méo */
+    object-position: center;
+}
+
+/* Navigation buttons - NỔI BẬT HƠN */
+.banner__buttons {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    pointer-events: none;
+    z-index: 20;
+    /* Đảm bảo ở trên cùng */
+}
+
+.banner__buttons-prev,
+.banner__buttons-next {
+    pointer-events: auto;
+    background: rgba(0, 0, 0, 0.6);
+    /* Tối hơn để dễ thấy */
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 20;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.banner__buttons-prev:hover,
+.banner__buttons-next:hover {
+    background: rgba(0, 0, 0, 0.9);
+    transform: scale(1.15);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.banner__buttons-prev:active,
+.banner__buttons-next:active {
+    transform: scale(0.95);
+}
+
+/* Dots navigation - DỄ THẤY HƠN */
+.banner__dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    list-style: none;
+    padding: 8px 16px;
+    margin: 0;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.banner__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.banner__dot:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: scale(1.2);
+}
+
+.banner__dot.active {
+    background: white;
+    width: 32px;
+    /* Dài hơn khi active */
+    border-radius: 6px;
+    border-color: #ee4d2d;
+}
+
+/* Loading State */
+.banner__loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+}
+
+.banner__loading-spinner {
+    text-align: center;
+}
+
+.banner__loading-spinner i {
+    font-size: 48px;
+    color: #00d4ff;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ⭐ RESPONSIVE - QUAN TRỌNG */
+@media (max-width: 1024px) {
+    .banner__slider-img {
+        max-height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .banner__slider-img {
+        min-height: 250px;
+        max-height: 300px;
+    }
+
+    .banner__buttons-prev,
+    .banner__buttons-next {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .banner__buttons {
+        padding: 0 10px;
+    }
+
+    .banner__dot {
+        width: 10px;
+        height: 10px;
+    }
+
+    .banner__dot.active {
+        width: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .banner {
+        margin-bottom: 20px;
+    }
+
+    .banner__slider-img {
+        min-height: 200px;
+        max-height: 250px;
+    }
+
+    .banner__buttons-prev,
+    .banner__buttons-next {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    .banner__dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .banner__dot.active {
+        width: 20px;
+    }
+
+    .banner__dots {
+        bottom: 15px;
+        gap: 8px;
+        padding: 6px 12px;
+    }
+}
+
+/* Fix cho trường hợp banner bị lệch */
+.grid.wide {
+    max-width: 100%;
+    padding: 0;
+}
+
+.banner .grid.wide {
+    padding: 0 !important;
+}

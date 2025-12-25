@@ -1,0 +1,154 @@
+:root {
+    --header-color: #4285F4;
+    --white-color: #fff;
+    --hover-color: #2c72c6;
+    --black-color: #000;
+    --text-color: #1f2125;
+    --boldletters-color: #1a1a1a;
+    --border-color: #dbdbdb;
+    --star-gold-color: #FFCE3E;
+    --coures-text-color: rgb(0, 28, 102);
+    --header-heigh: 80px;
+    --navbar-height: 34px;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f5f5f5;
+    padding: 30px;
+    color: var(--text-color);
+}
+
+.section-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 40px 0 20px;
+    color: var(--boldletters-color);
+}
+
+/* Grid giống YADEA */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+/* Card sản phẩm */
+.product-card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s ease;
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+}
+
+/* Delay animation */
+.product-card:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.product-card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.product-card:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.product-card:nth-child(4) {
+    animation-delay: 0.8s;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hover giống YADEA */
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Ánh sáng quét */
+.product-card::before {
+    content: "";
+    position: absolute;
+    left: -120%;
+    top: 0;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    transition: 0.6s;
+}
+
+.product-card:hover::before {
+    left: 120%;
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+.product-name {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.price {
+    color: var(--coures-text-color);
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* button giống hình */
+.buy-btn {
+    display: inline-block;
+    border: 2px solid #ff6a00;
+    color: #ff6a00;
+    padding: 8px 15px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: 0.3s;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.buy-btn:hover {
+    background: #ff6a00;
+    color: white;
+}
+
+/* Badge NEW */
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #2ecc71;
+    color: white;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 5px;
+}

@@ -1,0 +1,111 @@
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+const User = require("../models/users.model");
+
+// ----- CREATE ACCESS TOKEN -----
+const generateAccessToken = (userId) => {
+    return jwt.sign({ id: userId }, process.env.JWT_SECRET, { expiresIn: "15m" });
+};
+
+// ----- CREATE REFRESH TOKEN -----
+const generateRefreshToken = (userId) => {
+    return jwt.sign({ id: userId }, process.env.REFRESH_SECRET, { expiresIn: "7d" });
+};
+
+// ----- REGISTER -----
+exports.register = async (req, res) => {
+    const { fullname, email, password } = req.body;
+
+    const existing = await User.findByEmail(email);
+    if (existing) return res.status(400).json({ message: "Email đã tồn tại!" });
+
+    const hashed = await bcrypt.hash(password, 10);
+
+    const result = await User.create({
+        fullname,
+        email,
+        password: hashed,
+        google_id: null,
+    });
+
+    res.json({ message: "Đăng ký thành công!", userId: result.insertId });
+};
+
+// ----- LOGIN -----
+exports.login = async (req, res) => {
+    const { email, password } = req.body;
+
+    const user = await User.findByEmail(email);
+    if (!user) return res.status(400).json({ message: "Email không tồn tại" });
+
+    const match = await bcrypt.compare(password, user.password);
+    if (!match) return res.status(400).json({ message: "Sai mật khẩu" });
+
+    const accessToken = generateAccessToken(user.id);
+    const refreshToken = generateRefreshToken(user.id);
+
+    res.json({
+        message: "Đăng nhập thành công!",
+        accessToken,
+        refreshToken,
+        user: {
+            id: user.id,
+            fullname: user.fullname,
+            email: user.email,
+        }
+    });
+};
+
+// ----- REFRESH TOKEN -----
+exports.refreshToken = (req, res) => {
+    const { token } = req.body;
+    if (!token) return res.status(401).json({ message: "Không có refresh token!" });
+
+    jwt.verify(token, process.env.REFRESH_SECRET, (err, decoded) => {
+        if (err) return res.status(403).json({ message: "Refresh token không hợp lệ!" });
+
+        const newAccessToken = generateAccessToken(decoded.id);
+        res.json({ accessToken: newAccessToken });
+    });
+};
+
+// ----- PROFILE -----
+exports.profile = async (req, res) => {
+    const user = await User.findById(req.userId);
+    res.json(user);
+};
+
+// ----- GOOGLE CALLBACK -----
+// Chọn 1 trong 2 cách dưới đây:
+
+// CÁCH 1: Redirect về trang chủ kèm token trong URL
+exports.googleCallback = async (req, res) => {
+    const googleUser = req.user;
+
+    const accessToken = generateAccessToken(googleUser.id);
+    const refreshToken = generateRefreshToken(googleUser.id);
+
+    // Redirect kèm token (Frontend sẽ lấy token từ URL)
+    res.redirect(`http://127.0.0.1:5501/FrontEnd/Html/HomePage.html?accessToken=${accessToken}&refreshToken=${refreshToken}&userId=${googleUser.id}`);
+};
+
+// CÁCH 2: Trả về JSON (dùng nếu Frontend gọi bằng popup window hoặc AJAX)
+/*
+exports.googleCallback = async (req, res) => {
+    const googleUser = req.user;
+
+    const accessToken = generateAccessToken(googleUser.id);
+    const refreshToken = generateRefreshToken(googleUser.id);
+
+    res.json({
+        message: "Login Google thành công!",
+        accessToken,
+        refreshToken,
+        user: {
+            id: googleUser.id,
+            fullname: googleUser.fullname,
+            email: googleUser.email
+        }
+    });
+};
+*/

@@ -1,0 +1,128 @@
+.banner {
+    position: relative;
+}
+
+.banner__slider {
+    position: relative;
+    width: 100vw;
+    max-width: 100vw;
+    height: 700px;
+    margin: auto;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.banner__slider-list {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: max-content;
+    display: flex;
+    transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: left;
+}
+
+.banner__slider-list img {
+    width: 100vw;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.banner__slider-list {
+    z-index: 1;
+}
+
+.banner__slider-list-item img {
+    z-index: 1;
+}
+
+.banner__slider-list-item {
+    z-index: 1;
+}
+
+/* banner button */
+.banner__buttons {
+    position: absolute;
+    top: 50%;
+    left: 6%;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 5;
+}
+
+.banner:hover .banner__buttons {
+    opacity: 1;
+}
+
+.banner__buttons button {
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: var(--white-color);
+    font-size: 2.2rem;
+    cursor: pointer;
+    font-size: bold;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.banner__buttons button:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+    transform: scale(1.1);
+}
+
+.banner__dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    padding: 8px 20px;
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 50px;
+    width: fit-content;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.banner:hover .banner__dots {
+    opacity: 1;
+}
+
+.banner__dots li {
+    width: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px;
+    pointer-events: auto;
+}
+
+.banner__dots li:hover {
+    background-color: rgba(255, 255, 255, 1);
+    transform: scale(1.2);
+}
+
+.banner__dots li.banner__dots--active {
+    width: 25px;
+    height: 8px;
+    border-radius: 10px;
+}

@@ -1,0 +1,570 @@
+/**
+
+ * CHECKOUT PAGE - Trang thanh toán
+
+ */
+
+console.log('💳 checkout-dynamic.js loading...');
+
+const API_BASE_URL = 'http://localhost:3000/api';
+const SHIPPING_FEE = 30000;
+
+
+// KIỂM TRA USER ĐĂNG NHẬP
+
+function checkUserLogin() {
+    const currentUser = localStorage.getItem('currentUser');
+    const accessToken = localStorage.getItem('accessToken');
+
+    if (!currentUser || !accessToken) {
+        console.warn('⚠️ User not logged in!');
+        return null;
+    }
+
+    try {
+        const user = JSON.parse(currentUser);
+        console.log('✅ User logged in:', user.email);
+        return user;
+    } catch (error) {
+        console.error('❌ Error parsing user data:', error);
+        return null;
+    }
+}
+
+
+// FORMAT PRICE
+
+function formatPrice(price) {
+    return new Intl.NumberFormat('vi-VN').format(price) + 'đ';
+}
+
+
+// FETCH CART ITEMS
+
+async function fetchCartItems(userId) {
+    try {
+        console.log(`📡 Fetching cart for user ${userId}...`);
+        const response = await fetch(`${API_BASE_URL}/cart/user/${userId}`);
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+
+        const items = await response.json();
+        console.log(`✅ Cart items loaded: ${items.length} items`);
+        return items;
+    } catch (error) {
+        console.error('❌ Error fetching cart:', error);
+        throw error;
+    }
+}
+
+
+// RENDER ORDER ITEMS
+
+function renderOrderItems(cartItems) {
+    const orderItemsContainer = document.getElementById('orderItems');
+
+    if (!orderItemsContainer) {
+        console.error('❌ Order items container not found');
+        return 0;
+    }
+
+    if (cartItems.length === 0) {
+        orderItemsContainer.innerHTML = `
+            <div style="text-align: center; padding: 20px; color: #666;">
+                <i class="fas fa-shopping-cart" style="font-size: 32px; margin-bottom: 12px; opacity: 0.5;"></i>
+                <p>Giỏ hàng trống</p>
+            </div>
+        `;
+        return 0;
+    }
+
+    let subtotal = 0;
+    let html = '';
+
+    cartItems.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+
+        html += `
+            <div class="order-item">
+                <img src="${item.image_url || '/Access/Images/no-image.png'}" 
+                     alt="${item.name}"
+                     class="order-item-image"
+                     onerror="this.src='/Access/Images/no-image.png'">
+                
+                <div class="order-item-info">
+                    <div class="order-item-name">${item.name}</div>
+                    <div class="order-item-quantity">Số lượng: ${item.quantity}</div>
+                </div>
+                
+                <div class="order-item-price">${formatPrice(itemTotal)}</div>
+            </div>
+        `;
+    });
+
+    orderItemsContainer.innerHTML = html;
+
+    // Update summary
+    document.getElementById('subtotal').textContent = formatPrice(subtotal);
+    const total = subtotal + SHIPPING_FEE;
+    document.getElementById('total').textContent = formatPrice(total);
+
+    return subtotal;
+}
+
+
+// LOAD USER INFO
+
+function loadUserInfo(user) {
+    console.log('📝 Loading user info...');
+
+    // Fill user information if available
+    if (user.name) {
+        document.getElementById('fullname').value = user.name;
+    }
+
+    if (user.email) {
+        document.getElementById('email').value = user.email;
+    }
+
+    if (user.phone) {
+        document.getElementById('phone').value = user.phone;
+    }
+}
+
+
+// SETUP PROVINCE/DISTRICT/WARD
+
+function setupAddressSelects() {
+    const provinceSelect = document.getElementById('province');
+    const districtSelect = document.getElementById('district');
+    const wardSelect = document.getElementById('ward');
+
+    // Sample data for districts (you can expand this)
+    const districts = {
+        "Hà Nội": [
+            "Ba Đình", "Hoàn Kiếm", "Đống Đa", "Cầu Giấy", "Thanh Xuân",
+            "Hai Bà Trưng", "Hoàng Mai", "Long Biên", "Tây Hồ",
+            "Nam Từ Liêm", "Bắc Từ Liêm", "Hà Đông",
+            "Sóc Sơn", "Đông Anh", "Gia Lâm",
+            "Thanh Trì", "Hoài Đức", "Đan Phượng",
+            "Thanh Oai", "Thường Tín", "Phú Xuyên",
+            "Mỹ Đức", "Ứng Hòa", "Phúc Thọ"
+        ],
+
+        "TP. Hồ Chí Minh": [
+            "Quận 1", "Quận 3", "Quận 4", "Quận 5", "Quận 6",
+            "Quận 7", "Quận 8", "Quận 10", "Quận 11", "Quận 12",
+            "Bình Thạnh", "Phú Nhuận", "Gò Vấp", "Tân Bình",
+            "Tân Phú", "Bình Tân",
+            "Thủ Đức", // TP Thủ Đức sau sáp nhập
+            "Bình Chánh", "Củ Chi", "Hóc Môn", "Nhà Bè", "Cần Giờ"
+        ],
+
+        "Đà Nẵng": [
+            "Hải Châu", "Thanh Khê", "Liên Chiểu",
+            "Sơn Trà", "Ngũ Hành Sơn", "Cẩm Lệ",
+            "Hòa Vang"
+        ],
+
+        "Hải Phòng": [
+            "Hồng Bàng", "Lê Chân", "Ngô Quyền", "Hải An",
+            "Kiến An", "Đồ Sơn", "Dương Kinh",
+            "Thủy Nguyên", "An Dương", "An Lão", "Vĩnh Bảo"
+        ],
+
+        "Cần Thơ": [
+            "Ninh Kiều", "Cái Răng", "Bình Thủy",
+            "Ô Môn", "Thốt Nốt", "Phong Điền", "Cờ Đỏ"
+        ],
+
+        "Bình Dương": [
+            "TP Thủ Dầu Một", "Thuận An", "Dĩ An",
+            "Bến Cát", "Tân Uyên", "Phú Giáo",
+            "Dầu Tiếng", "Bàu Bàng", "Bắc Tân Uyên"
+        ],
+
+        "Đồng Nai": [
+            "Biên Hòa", "Long Khánh", "Long Thành",
+            "Nhơn Trạch", "Trảng Bom", "Vĩnh Cửu",
+            "Xuân Lộc", "Thống Nhất", "Tân Phú", "Định Quán"
+        ],
+
+        "Bà Rịa – Vũng Tàu": [
+            "Vũng Tàu", "Bà Rịa", "Long Điền", "Đất Đỏ",
+            "Xuyên Mộc", "Châu Đức", "Phú Mỹ", "Côn Đảo"
+        ]
+    };
+
+
+    const wards = {
+        'Ba Đình': ['Phường Phúc Xá', 'Phường Trúc Bạch', 'Phường Ngọc Hà', 'Phường Điện Biên'],
+        'Hoàn Kiếm': ['Phường Hàng Bạc', 'Phường Hàng Bài', 'Phường Hàng Trống', 'Phường Tràng Tiền'],
+        'Đống Đa': ['Phường Cát Linh', 'Phường Văn Miếu', 'Phường Quốc Tử Giám', 'Phường Láng Thượng'],
+        'Quận 1': ['Phường Bến Nghé', 'Phường Bến Thành', 'Phường Nguyễn Thái Bình', 'Phường Cô Giang'],
+        'Quận 2': ['Phường Thảo Điền', 'Phường An Phú', 'Phường Bình An', 'Phường Bình Khánh']
+    };
+
+    provinceSelect.addEventListener('change', function () {
+        const province = this.value;
+        districtSelect.innerHTML = '<option value="">Chọn Quận/Huyện</option>';
+        wardSelect.innerHTML = '<option value="">Chọn Phường/Xã</option>';
+
+        if (province && districts[province]) {
+            districts[province].forEach(district => {
+                const option = document.createElement('option');
+                option.value = district;
+                option.textContent = district;
+                districtSelect.appendChild(option);
+            });
+        }
+    });
+
+    districtSelect.addEventListener('change', function () {
+        const district = this.value;
+        wardSelect.innerHTML = '<option value="">Chọn Phường/Xã</option>';
+
+        if (district && wards[district]) {
+            wards[district].forEach(ward => {
+                const option = document.createElement('option');
+                option.value = ward;
+                option.textContent = ward;
+                wardSelect.appendChild(option);
+            });
+        }
+    });
+}
+
+// ============================================================
+// VALIDATE FORM
+// ============================================================
+function validateForm() {
+    const fullname = document.getElementById('fullname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const province = document.getElementById('province').value;
+    const district = document.getElementById('district').value;
+    const ward = document.getElementById('ward').value;
+    const address = document.getElementById('address').value.trim();
+
+    if (!fullname) {
+        alert('Vui lòng nhập họ và tên!');
+        document.getElementById('fullname').focus();
+        return false;
+    }
+
+    if (!phone) {
+        alert('Vui lòng nhập số điện thoại!');
+        document.getElementById('phone').focus();
+        return false;
+    }
+
+    // Validate phone number (Vietnamese format)
+    const phoneRegex = /(84|0[3|5|7|8|9])+([0-9]{8})\b/;
+    if (!phoneRegex.test(phone)) {
+        alert('Số điện thoại không hợp lệ!');
+        document.getElementById('phone').focus();
+        return false;
+    }
+
+    if (!province || !district || !ward) {
+        alert('Vui lòng chọn đầy đủ địa chỉ!');
+        return false;
+    }
+
+    if (!address) {
+        alert('Vui lòng nhập địa chỉ cụ thể!');
+        document.getElementById('address').focus();
+        return false;
+    }
+
+    return true;
+}
+
+// ============================================================
+// CREATE ORDER
+// ============================================================
+async function createOrder(user, cartItems) {
+    try {
+        const fullname = document.getElementById('fullname').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const province = document.getElementById('province').value;
+        const district = document.getElementById('district').value;
+        const ward = document.getElementById('ward').value;
+        const address = document.getElementById('address').value.trim();
+        const note = document.getElementById('note').value.trim();
+        const paymentMethod = document.querySelector('input[name="payment_method"]:checked').value;
+
+        // Calculate totals
+        const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const total = subtotal + SHIPPING_FEE;
+
+        // Full address
+        const fullAddress = `${address}, ${ward}, ${district}, ${province}`;
+
+        // Order data
+        const orderData = {
+            user_id: user.id,
+            fullname,
+            phone,
+            email,
+            address: fullAddress,
+            note,
+            payment_method: paymentMethod,
+            subtotal,
+            shipping_fee: SHIPPING_FEE,
+            total,
+            items: cartItems.map(item => ({
+                product_id: item.product_id,
+                name: item.name,
+                price: item.price,
+                quantity: item.quantity,
+                total: item.price * item.quantity
+            }))
+        };
+
+        console.log('📤 Sending order data:', orderData);
+
+        // In production, send this to your backend
+        // const response = await fetch(`${API_BASE_URL}/orders`, {
+        //     method: 'POST',
+        //     headers: { 'Content-Type': 'application/json' },
+        //     body: JSON.stringify(orderData)
+        // });
+
+        // For now, simulate success
+        await new Promise(resolve => setTimeout(resolve, 1000));
+
+        return {
+            success: true,
+            orderId: 'ORD' + Date.now(),
+            data: orderData
+        };
+
+    } catch (error) {
+        console.error('❌ Error creating order:', error);
+        return { success: false, error };
+    }
+}
+
+// ============================================================
+// CLEAR CART AFTER ORDER
+// ============================================================
+async function clearCart(userId) {
+    try {
+        // In production, you would call an API to clear the cart
+        // For now, we'll just delete items one by one
+        console.log('🗑️ Clearing cart...');
+
+        // This is a placeholder - you should implement a bulk delete endpoint
+        // const response = await fetch(`${API_BASE_URL}/cart/clear/${userId}`, {
+        //     method: 'DELETE'
+        // });
+
+        return true;
+    } catch (error) {
+        console.error('❌ Error clearing cart:', error);
+        return false;
+    }
+}
+
+// ============================================================
+// SHOW SUCCESS MESSAGE
+// ============================================================
+function showSuccessMessage(orderId) {
+    const container = document.querySelector('.checkout-container');
+
+    container.innerHTML = `
+        <div style="
+            max-width: 600px;
+            margin: 60px auto;
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        ">
+            <div style="
+                width: 80px;
+                height: 80px;
+                background: #4CAF50;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 24px;
+            ">
+                <i class="fas fa-check" style="font-size: 40px; color: white;"></i>
+            </div>
+            
+            <h2 style="font-size: 28px; color: #333; margin-bottom: 12px;">
+                Đặt hàng thành công!
+            </h2>
+            
+            <p style="font-size: 16px; color: #666; margin-bottom: 8px;">
+                Cảm ơn bạn đã đặt hàng tại Xe Điện Xanh
+            </p>
+            
+            <p style="
+                font-size: 18px;
+                color: #4a90e2;
+                font-weight: 600;
+                margin-bottom: 24px;
+            ">
+                Mã đơn hàng: ${orderId}
+            </p>
+            
+            <div style="
+                padding: 20px;
+                background: #f8f9ff;
+                border-radius: 8px;
+                margin-bottom: 24px;
+                text-align: left;
+            ">
+                <p style="margin-bottom: 8px; color: #555;">
+                    <i class="fas fa-info-circle" style="color: #4a90e2; margin-right: 8px;"></i>
+                    Đơn hàng của bạn đang được xử lý
+                </p>
+                <p style="margin-bottom: 8px; color: #555;">
+                    <i class="fas fa-phone" style="color: #4a90e2; margin-right: 8px;"></i>
+                    Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất
+                </p>
+                <p style="color: #555;">
+                    <i class="fas fa-truck" style="color: #4a90e2; margin-right: 8px;"></i>
+                    Thời gian giao hàng dự kiến: 2-3 ngày
+                </p>
+            </div>
+            
+            <div style="display: flex; gap: 12px; justify-content: center;">
+                <button onclick="window.location.hash=''" style="
+                    padding: 12px 24px;
+                    background: #4a90e2;
+                    color: white;
+                    border: none;
+                    border-radius: 6px;
+                    cursor: pointer;
+                    font-size: 14px;
+                ">
+                    <i class="fas fa-home"></i>
+                    Về trang chủ
+                </button>
+                
+                <button onclick="window.location.hash='products'" style="
+                    padding: 12px 24px;
+                    background: white;
+                    color: #4a90e2;
+                    border: 2px solid #4a90e2;
+                    border-radius: 6px;
+                    cursor: pointer;
+                    font-size: 14px;
+                ">
+                    <i class="fas fa-shopping-bag"></i>
+                    Tiếp tục mua sắm
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+// ============================================================
+// SETUP PLACE ORDER BUTTON
+// ============================================================
+function setupPlaceOrderButton(user, cartItems) {
+    const placeOrderBtn = document.getElementById('placeOrderBtn');
+
+    if (!placeOrderBtn) {
+        console.error('❌ Place order button not found');
+        return;
+    }
+
+    placeOrderBtn.addEventListener('click', async function () {
+        if (!validateForm()) {
+            return;
+        }
+
+        // Disable button
+        this.disabled = true;
+        this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang xử lý...';
+
+        try {
+            // Create order
+            const result = await createOrder(user, cartItems);
+
+            if (result.success) {
+                console.log('✅ Order created:', result.orderId);
+
+                // Clear cart
+                await clearCart(user.id);
+
+                // Update cart badge
+                window.dispatchEvent(new CustomEvent('cartUpdated'));
+
+                // Show success message
+                showSuccessMessage(result.orderId);
+            } else {
+                throw new Error('Không thể tạo đơn hàng');
+            }
+
+        } catch (error) {
+            console.error('❌ Error placing order:', error);
+            alert('Có lỗi xảy ra khi đặt hàng. Vui lòng thử lại!');
+
+            // Re-enable button
+            this.disabled = false;
+            this.innerHTML = '<i class="fas fa-check-circle"></i> Đặt hàng';
+        }
+    });
+}
+
+// ============================================================
+// INIT CHECKOUT PAGE
+// ============================================================
+async function initCheckoutPage() {
+    console.log('💳 Initializing checkout page...');
+
+    // Check login
+    const user = checkUserLogin();
+    if (!user) {
+        console.warn('⚠️ User not logged in, redirecting to cart');
+        window.location.hash = 'cart';
+        return;
+    }
+
+    try {
+        // Fetch cart items
+        const cartItems = await fetchCartItems(user.id);
+
+        // Check if cart is empty
+        if (cartItems.length === 0) {
+            alert('Giỏ hàng trống! Vui lòng thêm sản phẩm trước khi thanh toán.');
+            window.location.hash = 'cart';
+            return;
+        }
+
+        // Render order items
+        renderOrderItems(cartItems);
+
+        // Load user info
+        loadUserInfo(user);
+
+        // Setup address selects
+        setupAddressSelects();
+
+        // Setup place order button
+        setupPlaceOrderButton(user, cartItems);
+
+        console.log('✅ Checkout page initialized');
+
+    } catch (error) {
+        console.error('❌ Error initializing checkout:', error);
+        alert('Có lỗi xảy ra. Vui lòng thử lại!');
+        window.location.hash = 'cart';
+    }
+}
+
+// Export for SPA navigation
+window.initCheckoutPage = initCheckoutPage;
+
+console.log('✅ checkout-dynamic.js loaded');
